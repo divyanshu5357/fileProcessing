@@ -53,6 +53,10 @@ interface ImageSizeReducerClientProps {
   heroTitle?: string;
   heroSubtitle?: string;
   defaultTargetKb?: number;
+  defaultDesiredSizeValue?: number;
+  defaultDesiredSizeUnit?: 'KB' | 'MB';
+  defaultMode?: 'target_size' | 'percentage';
+  defaultFormat?: 'image/jpeg' | 'image/png' | 'image/webp' | 'original';
   defaultMaxDimension?: number;
   enableNameDateStamp?: boolean;
 }
@@ -63,6 +67,10 @@ export function ImageSizeReducerClient({
   heroTitle,
   heroSubtitle,
   defaultTargetKb = 100,
+  defaultDesiredSizeValue,
+  defaultDesiredSizeUnit = 'KB',
+  defaultMode = 'target_size',
+  defaultFormat = 'image/jpeg',
   defaultMaxDimension = 1920,
   enableNameDateStamp = false,
 }: ImageSizeReducerClientProps) {
@@ -76,14 +84,14 @@ export function ImageSizeReducerClient({
   const [photoDate, setPhotoDate] = useState('');
   const [settings, setSettings] = useState<ImageCompressControlState>(() =>
     normalizeImageCompressSettings({
-      compressionMode: 'target_size',
-      desiredSizeValue: defaultTargetKb,
-      desiredSizeUnit: 'KB',
+      compressionMode: defaultMode,
+      desiredSizeValue: defaultDesiredSizeValue ?? defaultTargetKb,
+      desiredSizeUnit: defaultDesiredSizeUnit,
       percentage: 80,
       quality: 80,
       targetSizeKb: defaultTargetKb,
       maxDimension: defaultMaxDimension,
-      format: 'image/jpeg',
+      format: defaultFormat,
     })
   );
   const [isProcessing, setIsProcessing] = useState(false);
@@ -256,11 +264,11 @@ export function ImageSizeReducerClient({
               <span>{heroBadge || '100% Client-Side Image Compressor • Zero Uploads'}</span>
             </div>
             <h1 className="text-3xl sm:text-5xl font-black tracking-tight text-[#0F172A] dark:text-[#F8FAFC]">
-              {heroTitle || 'Image Size Reducer — Compress Photos to Exact KB & MB'}
+              {heroTitle || 'Image Size Reducer — Reduce Image Size in KB & Convert KB to MB'}
             </h1>
             <p className="text-sm sm:text-base text-[#334155] dark:text-[#CBD5E1] leading-relaxed">
               {heroSubtitle ||
-                'Reduce JPG, JPEG, PNG, and WebP image size to 20KB, 50KB, 100KB, or custom KB limits for forms, passports, emails, and websites.'}{' '}
+                'Free, fast online Image Size Reducer for JPG, PNG & WebP photos. Compress to 20KB, 50KB, 100KB, or convert KB to MB directly in your browser—no signup required.'}{' '}
               Need to merge photos into a PDF instead? Try{' '}
               <Link href="/pdf/jpg-to-pdf" className="text-[#2563EB] dark:text-[#60A5FA] font-semibold hover:underline">
                 Image to PDF

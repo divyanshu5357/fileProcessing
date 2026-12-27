@@ -119,7 +119,7 @@ export function ToolSeoSection({ profileId }: ToolSeoSectionProps) {
               <span>100% Client-Side Private Execution</span>
             </div>
             <h2 className="text-2xl sm:text-3xl font-black text-[#0F172A] dark:text-[#F8FAFC] tracking-tight">
-              {profile.h1}
+              {profile.overviewHeading || `Why Use ${profile.alternateNames[0] || profile.h1}`}
             </h2>
             <p className="text-sm sm:text-base text-[#334155] dark:text-[#CBD5E1] leading-relaxed">
               {profile.overview}
@@ -142,11 +142,41 @@ export function ToolSeoSection({ profileId }: ToolSeoSectionProps) {
           </div>
         </div>
 
+        {/* Dedicated Use Cases Section (Strict H2 -> H3 Hierarchy) */}
+        {profile.useCases && profile.useCases.length > 0 && (
+          <div className="space-y-5">
+            <h2 className="text-xl sm:text-2xl font-extrabold text-[#0F172A] dark:text-[#F8FAFC] tracking-tight">
+              {profile.useCasesHeading || 'Exam, Passport Photo & Form Use Cases'}
+            </h2>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              {profile.useCases.map((uc) => (
+                <Link
+                  key={uc.title}
+                  href={uc.href}
+                  className="p-5 rounded-2xl bg-[#F8FAFC] dark:bg-[#111827] border border-[#E2E8F0] dark:border-[#1E293B] hover:border-[#2563EB] dark:hover:border-[#60A5FA] transition space-y-2 group"
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <h3 className="text-sm font-bold text-[#0F172A] dark:text-[#F8FAFC] group-hover:text-[#2563EB] dark:group-hover:text-[#60A5FA] transition-colors">
+                      {uc.title}
+                    </h3>
+                    <span className="shrink-0 text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-blue-50 dark:bg-blue-950/60 text-[#2563EB] dark:text-[#60A5FA]">
+                      {uc.badge}
+                    </span>
+                  </div>
+                  <p className="text-xs text-[#475569] dark:text-[#94A3B8] leading-relaxed">
+                    {uc.description}
+                  </p>
+                </Link>
+              ))}
+            </div>
+          </div>
+        )}
+
         {/* How-To 3-Step Guide */}
         <div className="space-y-5">
-          <h3 className="text-xl font-extrabold text-[#0F172A] dark:text-[#F8FAFC] tracking-tight">
+          <h2 className="text-xl sm:text-2xl font-extrabold text-[#0F172A] dark:text-[#F8FAFC] tracking-tight">
             {profile.howToTitle}
-          </h3>
+          </h2>
           <ol className="grid grid-cols-1 md:grid-cols-3 gap-4">
             {profile.howToSteps.map((step, index) => (
               <li
@@ -156,7 +186,7 @@ export function ToolSeoSection({ profileId }: ToolSeoSectionProps) {
                 <span className="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-[#2563EB] text-white text-xs font-extrabold">
                   {index + 1}
                 </span>
-                <h4 className="text-sm font-bold text-[#0F172A] dark:text-[#F8FAFC]">{step.name}</h4>
+                <h3 className="text-sm font-bold text-[#0F172A] dark:text-[#F8FAFC]">{step.name}</h3>
                 <p className="text-xs text-[#475569] dark:text-[#94A3B8] leading-relaxed">{step.text}</p>
               </li>
             ))}
@@ -167,9 +197,9 @@ export function ToolSeoSection({ profileId }: ToolSeoSectionProps) {
         <div className="space-y-5">
           <div className="flex items-center gap-2">
             <HelpCircle className="w-5 h-5 text-[#2563EB] dark:text-[#60A5FA]" />
-            <h3 className="text-xl font-extrabold text-[#0F172A] dark:text-[#F8FAFC] tracking-tight">
+            <h2 className="text-xl sm:text-2xl font-extrabold text-[#0F172A] dark:text-[#F8FAFC] tracking-tight">
               Frequently Asked Questions
-            </h3>
+            </h2>
           </div>
           <div className="space-y-3">
             {profile.faqs.map((faq, idx) => (
@@ -190,11 +220,11 @@ export function ToolSeoSection({ profileId }: ToolSeoSectionProps) {
           </div>
         </div>
 
-        {/* More Free Tools Internal Link Cluster */}
+        {/* Related Tools Internal Link Cluster */}
         <div className="space-y-4 pt-4 border-t border-[#E2E8F0] dark:border-[#1E293B]">
-          <h3 className="text-base font-extrabold text-[#0F172A] dark:text-[#F8FAFC]">
-            More Free Tools on Gyanvatsala.in
-          </h3>
+          <h2 className="text-lg font-extrabold text-[#0F172A] dark:text-[#F8FAFC]">
+            Related Tools
+          </h2>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
             {profile.relatedLinks.map((item) => (
               <Link

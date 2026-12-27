@@ -11,6 +11,13 @@ export interface ToolHowToStep {
   text: string;
 }
 
+export interface ToolUseCaseItem {
+  title: string;
+  badge: string;
+  description: string;
+  href: string;
+}
+
 export interface ToolSeoProfile {
   id: string;
   route: string;
@@ -20,6 +27,9 @@ export interface ToolSeoProfile {
   metaDescription: string;
   h1: string;
   subtitle: string;
+  overviewHeading?: string;
+  useCasesHeading?: string;
+  useCases?: ToolUseCaseItem[];
   keywords: string[];
   alternateNames: string[];
   overview: string;
@@ -132,14 +142,56 @@ export const GLOBAL_SEARCH_KEYWORDS: string[] = [
 ];
 
 const RELATED_DEFAULTS: { label: string; href: string; tag: string }[] = [
-  { label: 'SSC CGL Photo & Signature Resizer', href: '/resize-photo-signature-for-ssc-cgl', tag: '20–50KB' },
-  { label: 'UPSC PDF Compressor (<200KB)', href: '/compress-pdf-under-200kb-for-upsc', tag: '<200KB' },
-  { label: 'NEET Photo Maker (Name & Date)', href: '/neet-passport-photo-maker-with-name-and-date', tag: '10–200KB' },
+  { label: 'Image Size Reducer (KB to MB)', href: '/tools/image-size-reducer', tag: 'KB / MB' },
+  { label: 'Reduce Image Size in KB', href: '/reduce-image-size-in-kb', tag: '20–100KB' },
+  { label: 'KB to MB Photo Converter', href: '/kb-to-mb-converter', tag: 'KB ↔ MB' },
+  { label: 'Compress JPG Online Free', href: '/compress-jpg', tag: 'JPG' },
+  { label: 'Compress PNG Online Free', href: '/compress-png', tag: 'PNG' },
+  { label: 'Gov Exam Photo & Sign Resizer', href: '/resize-image-for-gov-exam', tag: '20–50KB' },
+  { label: 'SSC CGL Photo & Signature Resizer', href: '/resize-photo-signature-for-ssc-cgl', tag: 'SSC OTR' },
   { label: 'Compress PDF Under 100KB', href: '/compress-pdf-under-100kb', tag: '<100KB' },
-  { label: 'Gov Exam Photo & Sign Resizer', href: '/resize-image-for-gov-exam', tag: 'Exam JPG' },
-  { label: 'Online PDF Editor Without Watermark', href: '/tools/pdf-editor', tag: 'Edit PDF' },
-  { label: 'Merge PDF Files Online Free', href: '/pdf/merge-pdf', tag: 'Merge' },
-  { label: 'PDF to JPG (300 DPI)', href: '/pdf/pdf-to-jpg', tag: 'PDF to JPG' },
+];
+
+const IMAGE_REDUCER_USE_CASES: ToolUseCaseItem[] = [
+  {
+    title: 'Exam & Passport Photo Compression (20KB–50KB)',
+    badge: 'SSC / UPSC / NEET',
+    description:
+      'Resize and compress candidate passport photos to strict 20KB–50KB baseline JPG limits without blurring faces or dates.',
+    href: '/resize-image-for-gov-exam',
+  },
+  {
+    title: 'KB to MB & MB to KB Photo Conversion',
+    badge: 'Exact Size',
+    description:
+      'Convert oversized camera JPEGs or PNG screenshots from MB down to exact KB limits—or target specific MB caps for portals and email.',
+    href: '/kb-to-mb-converter',
+  },
+  {
+    title: 'Online Form Signatures & Thumbprints (10KB–20KB)',
+    badge: '10KB–20KB',
+    description:
+      'Keep ink strokes sharp against clean white backgrounds while hitting ultra-small signature file size caps for IBPS and SSC forms.',
+    href: '/resize-photo-signature-for-ssc-cgl',
+  },
+  {
+    title: 'Web, E-Commerce & Document Portal Uploads',
+    badge: 'JPG / PNG / WebP',
+    description:
+      'Shrink product galleries, Aadhaar/mark-sheet scans, and blog images in JPG, PNG, or WebP cleanly in browser memory.',
+    href: '/compress-jpg',
+  },
+];
+
+const IMAGE_REDUCER_RELATED: { label: string; href: string; tag: string }[] = [
+  { label: 'Image Size Reducer Hub', href: '/tools/image-size-reducer', tag: 'All Formats' },
+  { label: 'Reduce Image Size in KB', href: '/reduce-image-size-in-kb', tag: '20–100KB' },
+  { label: 'KB to MB Converter Photo', href: '/kb-to-mb-converter', tag: 'KB ↔ MB' },
+  { label: 'Compress JPG Online', href: '/compress-jpg', tag: 'JPG' },
+  { label: 'Compress PNG Online', href: '/compress-png', tag: 'PNG' },
+  { label: 'Gov Exam Photo & Sign Resizer', href: '/resize-image-for-gov-exam', tag: '20–50KB' },
+  { label: 'SSC CGL Photo & Sign Resizer', href: '/resize-photo-signature-for-ssc-cgl', tag: 'SSC' },
+  { label: 'NEET Photo Maker (Name & Date)', href: '/neet-passport-photo-maker-with-name-and-date', tag: 'NEET' },
 ];
 
 export const TOOL_SEO_PROFILES: Record<string, ToolSeoProfile> = {
@@ -307,18 +359,24 @@ export const TOOL_SEO_PROFILES: Record<string, ToolSeoProfile> = {
     route: '/tools/image-size-reducer',
     canonicalUrl: `${SITE_BASE_URL}/tools/image-size-reducer`,
     breadcrumbParent: { name: 'Image Tools', href: '/image-tools' },
-    seoTitle: 'Reduce Image Size in KB Free (10KB–100KB) – No Watermark',
+    seoTitle: 'Image Size Reducer & KB to MB Converter – Free, No Signup',
     metaDescription:
-      'Free online Image Size Reducer (IMG compressor). Shrink JPG, JPEG, PNG, and WebP photos to exact 20KB, 50KB, 100KB, or 200KB sizes privately in your browser.',
-    h1: 'Image Size Reducer — Compress Photos to Exact KB & MB',
+      'Free, fast online Image Size Reducer and KB to MB photo converter. Reduce JPG, PNG & WebP image size to 20KB, 50KB, or 100KB in your browser—no signup, zero uploads.',
+    h1: 'Image Size Reducer — Reduce Image Size in KB & Convert KB to MB',
     subtitle:
-      'Reduce JPG, PNG, and WebP image size to 20KB, 50KB, 100KB, or custom KB limits for online application forms, portals, and websites with zero server uploads.',
+      'Reduce JPG, PNG, and WebP image size to 20KB, 50KB, 100KB, or convert MB to KB cleanly in your browser—free, fast, no signup, and zero server uploads.',
+    overviewHeading: 'Why Use Our Free Browser Image Size Reducer',
+    useCasesHeading: 'Popular Image Size Reduction & KB-to-MB Use Cases',
+    useCases: IMAGE_REDUCER_USE_CASES,
     keywords: [
       'image size reducer',
-      'img size reducer',
-      'reduce image size',
+      'size reducer image',
+      'image reducer',
+      'kb to mb converter photo',
+      'kb to mb converter image',
       'reduce image size in kb',
-      'image size reducer in kb',
+      'reduce image size',
+      'img size reducer',
       'photo size reducer',
       'compress image to 50kb',
       'compress image to 20kb',
@@ -326,73 +384,352 @@ export const TOOL_SEO_PROFILES: Record<string, ToolSeoProfile> = {
       'reduce jpg size kb',
       'mb to kb image converter',
       'reduce photo size without losing quality',
-      'compress png online',
-      'img size reduser',
-      'image size reduser',
-      'compres image',
-      'imge compressor',
-      'reduce imge size',
-      'photo size kam karne wala',
+      'compress jpg',
+      'compress png',
     ],
     alternateNames: [
-      'IMG Size Reducer',
-      'Photo Size Reducer in KB',
-      'Image Compressor KB/MB',
-      'Image Size Reduser',
-      'Compres Image Tool',
+      'Image Size Reducer',
+      'Size Reducer Image Tool',
+      'KB to MB Converter Photo',
+      'Image Reducer Online Free',
       'MB to KB Photo Converter',
     ],
     overview:
-      'Government portals, job forms, university admissions, and websites frequently reject large photos over 50KB, 100KB, or 200KB. Gyanvatsala’s Image Size Reducer intelligently tunes compression quality and optional max dimensions directly in your browser so you hit exact KB targets cleanly without uploading personal IDs or photos.',
+      'Whether you need to shrink a 4 MB phone photo under 50 KB for an exam portal or balance high-resolution JPG, PNG, and WebP images for fast uploads, Gyanvatsala’s Image Size Reducer and KB-to-MB converter runs iterative compression locally in your browser with zero account signup and instant before-and-after previews.',
     highlights: [
-      'One-click KB target presets: 20KB, 50KB, 100KB, 200KB, and 500KB plus custom KB input',
-      'Works with JPG, JPEG, PNG, and WebP files with optional format conversion',
-      'Instant before-and-after byte savings comparison and preview before download',
-      '100% browser-native compression — keeps passport photos, signatures, and IDs private',
+      'One-click KB & MB targets: 10KB, 20KB, 50KB, 100KB, 200KB, 500KB, and 1MB presets',
+      'Supports JPG, JPEG, PNG, and WebP with live byte savings comparison before download',
+      'Free, fast, and no signup required — processes up to batch queues in browser RAM',
+      '100% private client-side engine keeps passport photos, signatures, and IDs offline',
     ],
-    howToTitle: 'How to Reduce Image Size in KB Online',
+    howToTitle: 'How to Reduce Image Size in KB or Convert KB to MB',
     howToSteps: [
       {
-        name: 'Upload Your Photo or Image',
-        text: 'Select or drag any JPG, PNG, or WebP image into the Image Size Reducer.',
+        name: 'Drop JPG, PNG, or WebP Photos',
+        text: 'Select or drag one or more images from your phone or computer—no signup needed.',
       },
       {
-        name: 'Select Target KB or Quality Slider',
-        text: 'Click a preset like 20KB, 50KB, or 100KB (or set custom KB & quality percentage).',
+        name: 'Pick Target KB / MB Size or Quality %',
+        text: 'Choose 20KB, 50KB, 100KB, 1MB, enter any custom size, or pick a quality percentage.',
       },
       {
-        name: 'Download Compressed Image',
-        text: 'Inspect the reduced file size in KB/MB and download your optimized photo immediately.',
+        name: 'Download Optimized Photo Instantly',
+        text: 'Verify exact reduced file size and download clean, watermark-free images.',
       },
     ],
     faqs: [
       {
-        question: 'How can I reduce an image from MB to 50KB or 100KB without blurring?',
+        question: 'How does the KB to MB and MB to KB photo converter work?',
         answer:
-          'Select 50KB or 100KB in the target size presets, keep output format as JPEG or WebP, and optionally cap max width/height (such as 1200px or 800px). Our iterative compressor finds the highest visual quality that fits under your KB limit.',
+          'Switch between KB and MB directly inside Desired File Size or tap a preset like 20KB, 50KB, 100KB, 500KB, or 1MB. Our browser compressor automatically adjusts quality and pixel dimensions to match your chosen byte cap.',
       },
       {
-        question: 'Can I compress passport photos and signatures to 20KB or 10KB?',
+        question: 'How can I compress a photo to 20KB, 50KB, or 100KB for online forms?',
         answer:
-          'Yes! Choose the 10KB, 20KB, or 50KB preset (or enter any exact KB target like 15KB or 40KB) to resize and compress signatures, passport photos, and exam upload images safely on your own device.',
+          'Upload your JPG or PNG photo, click the 20KB, 50KB, or 100KB preset (or enter an exact KB number), leave output format as JPEG, and click Reduce Size Now. Your output downloads ready for SSC, UPSC, IBPS, and university portals.',
       },
       {
-        question: 'Is this IMG size reducer free and private?',
+        question: 'Will reducing image size cause visible quality loss or blurriness?',
         answer:
-          'Yes. Everything executes locally using your browser Web Worker and Canvas engine, so personal documents and photos are never sent to external servers.',
+          'No unnecessary blur is introduced. Instead of blindly crushing quality, the compressor runs an iterative search with smart downscaling so facial features, text, and signatures remain crisp right up to your target KB size.',
       },
       {
-        question: 'Will output images work on SSC, UPSC, IBPS, and NEET exam portals?',
+        question: 'Which image formats are supported and do I need an account?',
         answer:
-          'Yes. Selecting JPEG output exports baseline JPG files accepted by Indian government portals (SSC, UPSC, IBPS, RRB, NTA) without transparency errors.',
+          'You can upload and convert JPG, JPEG, PNG, and WebP images directly in Chrome, Safari, Edge, or mobile browsers—completely free with zero signup and zero watermarks.',
       },
       {
-        question: 'Does Gyanvatsala add any watermark or reduce image clarity unnecessarily?',
+        question: 'Are passport photos and personal documents uploaded to any server?',
         answer:
-          'No. Gyanvatsala outputs 100% watermark-free images and uses binary quality tuning so text, facial details, and signatures stay crisp right up to your KB threshold.',
+          'Never. All compression and KB/MB scaling run 100% locally in your browser Web Worker and Canvas memory, so your photos never leave your device.',
       },
     ],
-    relatedLinks: RELATED_DEFAULTS,
+    relatedLinks: IMAGE_REDUCER_RELATED,
+  },
+
+  'reduce-image-size-in-kb': {
+    id: 'reduce-image-size-in-kb',
+    route: '/reduce-image-size-in-kb',
+    canonicalUrl: `${SITE_BASE_URL}/reduce-image-size-in-kb`,
+    breadcrumbParent: { name: 'Image Size Reducer', href: '/tools/image-size-reducer' },
+    seoTitle: 'Reduce Image Size in KB – Free Image Size Reducer (KB to MB, No Signup)',
+    metaDescription:
+      'Reduce image size in KB free, fast, and privately in your browser. Use our online Image Size Reducer & KB to MB tool to shrink JPG, PNG & WebP photos to 20KB, 50KB, or 100KB without signup.',
+    h1: 'Reduce Image Size in KB Online — 20KB, 50KB & 100KB Image Reducer',
+    subtitle:
+      'Shrink heavy MB photos down to exact KB sizes in seconds for forms, portals, and websites. Works in your browser with JPG, PNG & WebP—free and no signup required.',
+    overviewHeading: 'Why Reduce Image Size in KB with Gyanvatsala',
+    useCasesHeading: 'Common KB Photo & Form Compression Use Cases',
+    useCases: IMAGE_REDUCER_USE_CASES,
+    keywords: [
+      'reduce image size in kb',
+      'reduce image size',
+      'image size reducer',
+      'size reducer image',
+      'image reducer in kb',
+      'kb to mb converter photo',
+      'reduce photo to 50kb',
+      'reduce photo to 20kb',
+    ],
+    alternateNames: ['Reduce Image Size in KB', 'KB Photo Compressor', 'Image Reducer KB'],
+    overview:
+      'Most government job portals, college admission forms, and KYC verifications reject images larger than 50KB or 100KB. This dedicated Reduce Image Size in KB tool automatically hits exact KB targets locally inside your browser without uploading IDs or waiting on servers.',
+    highlights: [
+      'Pre-tuned 50KB target default with instant 10KB, 20KB, 100KB & custom KB presets',
+      'Preserves sharp passport faces and legible scanned text during MB-to-KB reduction',
+      'Supports JPG, JPEG, PNG, and WebP free in browser with no signup or watermarks',
+    ],
+    howToTitle: 'How to Reduce Image Size in KB in 3 Steps',
+    howToSteps: [
+      {
+        name: 'Select JPG, PNG, or WebP Image',
+        text: 'Drop your large camera photo or scanned image into the upload zone.',
+      },
+      {
+        name: 'Choose Exact KB Limit (20KB, 50KB, 100KB)',
+        text: 'Use the 50KB default or enter any exact target KB value required by your form.',
+      },
+      {
+        name: 'Download Ready-to-Upload Photo',
+        text: 'Verify the exact compressed KB byte count and save cleanly with zero watermarks.',
+      },
+    ],
+    faqs: [
+      {
+        question: 'How can I reduce an image size to 20KB, 50KB, or 100KB accurately?',
+        answer:
+          'Choose 20KB, 50KB, or 100KB from the quick target buttons—or type any custom KB number—and keep JPEG selected. The binary search encoder compresses to just under your exact byte budget.',
+      },
+      {
+        question: 'Can I convert an image between MB and KB here as well?',
+        answer:
+          'Yes! Switch the KB / MB unit toggle anytime to reduce multi-MB photos down into KB or adjust smaller files smoothly.',
+      },
+      {
+        question: 'Will reducing an image in KB ruin photo clarity?',
+        answer:
+          'Our iterative algorithm balances JPEG/WebP quality and maximum pixel dimension so images stay sharp and readable without heavy artifacts.',
+      },
+      {
+        question: 'Is this KB image reducer free and available without signup?',
+        answer:
+          'Yes, it runs 100% free in your web browser with no signup, daily login walls, or watermarks.',
+      },
+    ],
+    relatedLinks: IMAGE_REDUCER_RELATED,
+  },
+
+  'kb-to-mb-converter': {
+    id: 'kb-to-mb-converter',
+    route: '/kb-to-mb-converter',
+    canonicalUrl: `${SITE_BASE_URL}/kb-to-mb-converter`,
+    breadcrumbParent: { name: 'Image Size Reducer', href: '/tools/image-size-reducer' },
+    seoTitle: 'KB to MB Converter Photo & Image Size Reducer – Free, No Signup',
+    metaDescription:
+      'Free online KB to MB converter for photos and images. Convert or reduce JPG, PNG & WebP images between KB and MB (20KB, 100KB, 500KB, 1MB) fast in your browser with zero signup.',
+    h1: 'KB to MB Converter for Photos & Images — Fast Image Size Reducer',
+    subtitle:
+      'Easily switch photo file sizes between KB and MB (10KB–500KB, 1MB+) for portals, documents, and high-res uploads—free, fast, and 100% private in your browser.',
+    overviewHeading: 'Smart KB to MB Photo & Image Size Converter',
+    useCasesHeading: 'KB to MB & MB to KB Image Conversion Use Cases',
+    useCases: IMAGE_REDUCER_USE_CASES,
+    keywords: [
+      'kb to mb converter photo',
+      'kb to mb converter image',
+      'kb to mb converter',
+      'image size reducer',
+      'mb to kb photo converter',
+      'convert photo size kb to mb',
+      'reduce image size in kb',
+    ],
+    alternateNames: ['KB to MB Converter Photo', 'KB to MB Converter Image', 'MB to KB Image Converter'],
+    overview:
+      'Portals often enforce minimum or maximum thresholds expressed in KB or MB (such as 100 KB minimum, 1 MB maximum, or 20KB–50KB for photos). Our KB to MB image converter lets you toggle effortlessly between KB and MB units for JPG, PNG, and WebP photos in seconds.',
+    highlights: [
+      'Instant KB ↔ MB unit switcher alongside 20KB, 50KB, 100KB, 500KB, and 1MB presets',
+      'Shrink heavy MB camera files down to KB or optimize photos under a strict MB cap',
+      'No signup, zero server uploads, and works across JPG, JPEG, PNG, and WebP',
+    ],
+    howToTitle: 'How to Use the KB to MB Photo Converter',
+    howToSteps: [
+      {
+        name: 'Upload JPG, PNG, or WebP Photo',
+        text: 'Add one or multiple photos directly from mobile or desktop without signing up.',
+      },
+      {
+        name: 'Select KB or MB Target Size',
+        text: 'Toggle between KB and MB units and set 50KB, 100KB, 500KB, 1MB, or custom size.',
+      },
+      {
+        name: 'Export Your Converted Image',
+        text: 'Check the exact output size and download individually or as a batch ZIP.',
+      },
+    ],
+    faqs: [
+      {
+        question: 'How does KB to MB and MB to KB photo conversion work?',
+        answer:
+          'One megabyte (1 MB) equals 1,024 kilobytes (KB). Toggle the KB / MB selector in Desired File Size to compress large multi-MB photos down to KB or optimize larger assets within a specific MB limit.',
+      },
+      {
+        question: 'Can I convert an image to exact 20KB, 50KB, 100KB, or 1MB?',
+        answer:
+          'Yes! Use the one-click presets or type any decimal MB (like 0.5 MB) or integer KB target to optimize JPG, PNG, and WebP files.',
+      },
+      {
+        question: 'Does changing file size from MB to KB reduce image quality?',
+        answer:
+          'Smart binary quality tuning avoids harsh blockiness while keeping text, faces, and ID numbers clear inside the requested file-size budget.',
+      },
+      {
+        question: 'Do I need to install an app or create an account?',
+        answer:
+          'No app or signup is needed—Gyanvatsala’s KB to MB converter works instantly in Chrome, Edge, Safari, and Android/iOS browsers.',
+      },
+    ],
+    relatedLinks: IMAGE_REDUCER_RELATED,
+  },
+
+  'compress-jpg': {
+    id: 'compress-jpg',
+    route: '/compress-jpg',
+    canonicalUrl: `${SITE_BASE_URL}/compress-jpg`,
+    breadcrumbParent: { name: 'Image Size Reducer', href: '/tools/image-size-reducer' },
+    seoTitle: 'Compress JPG Online Free – Image Size Reducer (KB to MB, No Signup)',
+    metaDescription:
+      'Compress JPG & JPEG photos online free, fast, and with no signup. Reduce JPG image size to 20KB, 50KB, or 100KB or convert KB to MB in your browser with JPG, PNG & WebP support.',
+    h1: 'Compress JPG & JPEG Online — Free JPG Image Size Reducer in KB & MB',
+    subtitle:
+      'Reduce JPG file size cleanly by exact KB/MB target or quality percentage (90%, 80%, 70%) directly in your browser—free, fast, and zero uploads.',
+    overviewHeading: 'Fast Baseline JPG Compression Without Quality Loss',
+    useCasesHeading: 'Popular JPG Compression Use Cases',
+    useCases: IMAGE_REDUCER_USE_CASES,
+    keywords: [
+      'compress jpg',
+      'jpg size reducer',
+      'reduce jpg size in kb',
+      'image size reducer',
+      'compress jpeg online free',
+      'kb to mb converter photo',
+      'jpg compressor 50kb',
+    ],
+    alternateNames: ['Compress JPG Online', 'JPG Image Size Reducer', 'JPEG Compressor in KB'],
+    overview:
+      'Pre-set to output standard baseline `.jpg` files accepted everywhere—from government exam forms and passport uploads to email attachments and fast websites—our browser JPG compressor shrinks heavy images while preserving natural color and sharp text.',
+    highlights: [
+      'Pre-configured `.jpg` baseline output ideal for SSC, UPSC, university & web portals',
+      'Dual control: exact KB / MB file-size target OR quick 90%–50% quality percentage',
+      'Free, fast, no signup, and processes locally in your browser without uploading photos',
+    ],
+    howToTitle: 'How to Compress JPG Images Online Free',
+    howToSteps: [
+      {
+        name: 'Add JPG, PNG, or WebP Files',
+        text: 'Drag your photos into the browser dropzone—also converts PNG/WebP cleanly to JPG.',
+      },
+      {
+        name: 'Choose Target KB / MB or Percentage',
+        text: 'Pick 20KB, 50KB, 100KB, 1MB, or select percentage compression with `.jpg` pre-selected.',
+      },
+      {
+        name: 'Save Compressed JPG',
+        text: 'Compare Before vs. After KB savings and download clean JPG files instantly.',
+      },
+    ],
+    faqs: [
+      {
+        question: 'How do I compress a JPG photo to 20KB, 50KB, or 100KB?',
+        answer:
+          'Select 20KB, 50KB, or 100KB in Desired File Size (with JPEG already pre-selected) and click Reduce Size Now. Your JPG downloads right under that KB cap.',
+      },
+      {
+        question: 'Can I compress PNG or WebP images directly into a smaller JPG?',
+        answer:
+          'Yes! Drop any PNG or WebP screenshot and it automatically converts to standard baseline JPG for massive byte reductions.',
+      },
+      {
+        question: 'How much quality loss happens when compressing JPG files?',
+        answer:
+          'Our iterative encoder keeps quality high (often 75%–90% at 100KB) and only trims redundant pixels/metadata if required to fit tiny KB limits.',
+      },
+      {
+        question: 'Is there any daily signup wall or watermark on compressed JPGs?',
+        answer:
+          'No signup and zero watermarks—every compressed JPG exports clean from your browser.',
+      },
+    ],
+    relatedLinks: IMAGE_REDUCER_RELATED,
+  },
+
+  'compress-png': {
+    id: 'compress-png',
+    route: '/compress-png',
+    canonicalUrl: `${SITE_BASE_URL}/compress-png`,
+    breadcrumbParent: { name: 'Image Size Reducer', href: '/tools/image-size-reducer' },
+    seoTitle: 'Compress PNG Online Free – Image Size Reducer (KB to MB, No Signup)',
+    metaDescription:
+      'Compress PNG images online free, fast, and privately in your browser. Reduce PNG file size in KB or convert KB to MB while keeping transparent graphics crisp—no signup.',
+    h1: 'Compress PNG Images Online — Reduce PNG Size in KB & MB Free',
+    subtitle:
+      'Shrink heavy PNG screenshots, UI assets, and transparent graphics in KB or MB cleanly in your browser—free, fast, no signup, with optional JPG/WebP export.',
+    overviewHeading: 'Clean In-Browser PNG Size Reduction',
+    useCasesHeading: 'PNG Compression & Optimization Use Cases',
+    useCases: IMAGE_REDUCER_USE_CASES,
+    keywords: [
+      'compress png',
+      'png compressor online',
+      'reduce png size in kb',
+      'image size reducer',
+      'png size reducer',
+      'kb to mb converter image',
+      'compress png without losing quality',
+    ],
+    alternateNames: ['Compress PNG Online', 'PNG Size Reducer', 'PNG Optimizer in KB'],
+    overview:
+      'Uncompressed PNG screenshots and scanned documents quickly balloon into multiple megabytes. Pre-configured with PNG format output and exact KB/MB sizing, this page helps you trim PNG file weights cleanly in your browser—or switch output to WebP/JPG when ultra-low KB targets are required.',
+    highlights: [
+      'Pre-selected `.png` format preserves crisp edges on screenshots, charts, and logos',
+      'Iterative canvas refinement ensures even strict KB / MB caps are satisfied cleanly',
+      'Works 100% inside your browser—free, fast, no signup, and zero server uploads',
+    ],
+    howToTitle: 'How to Compress PNG Files Without Uploading',
+    howToSteps: [
+      {
+        name: 'Drop PNG Screenshots or Graphics',
+        text: 'Select one or multiple PNG images directly in your browser.',
+      },
+      {
+        name: 'Set KB/MB Budget or Quality Percentage',
+        text: 'Target 100KB, 500KB, 1MB, or 80% scaling—with PNG pre-selected as output.',
+      },
+      {
+        name: 'Download Optimized PNGs',
+        text: 'Preview exact Before/After sizes and save single PNGs or a combined ZIP.',
+      },
+    ],
+    faqs: [
+      {
+        question: 'How do I reduce a large PNG screenshot from MB down to KB?',
+        answer:
+          'Enter your target KB (such as 100KB or 200KB) or pick Max Dimension (e.g. 1200px). For maximum savings on screenshots that do not require transparency, you can also switch Output Format to WebP or JPEG.',
+      },
+      {
+        question: 'Does PNG compression keep text and UI screenshots readable?',
+        answer:
+          'Yes. Gyanvatsala tunes dimension scaling carefully so sharp typography, receipts, and charts remain readable cleanly.',
+      },
+      {
+        question: 'Can I convert between PNG, JPG, and WebP while reducing size?',
+        answer:
+          'Yes—simply switch the Output Format dropdown between PNG, JPEG, WebP, or Original anytime before downloading.',
+      },
+      {
+        question: 'Is this PNG compressor free without account registration?',
+        answer:
+          'Yes. All core compression works free in your browser with no signup and zero file uploads.',
+      },
+    ],
+    relatedLinks: IMAGE_REDUCER_RELATED,
   },
 
   'resize-image-for-gov-exam': {
@@ -1675,6 +2012,7 @@ export function buildToolPageMetadata(profileId: string): Metadata {
       canonical: seo.canonicalUrl,
     },
     openGraph: {
+      type: 'website',
       title: `${seo.seoTitle} | Gyanvatsala`,
       description: seo.metaDescription,
       url: seo.canonicalUrl,
@@ -1756,9 +2094,29 @@ const WORK_INTENT_ROUTES: { route: string; label: string; patterns: string[] }[]
     patterns: ['pdf editor', 'edit pdf', 'online pdf editor', 'free pdf editor', 'pdf editer', 'eddit pdf', 'modify pdf', 'annotate pdf', 'pdf text editor'],
   },
   {
+    route: '/kb-to-mb-converter',
+    label: 'KB to MB Converter Photo & Image',
+    patterns: ['kb to mb', 'kb to mb converter', 'kb to mb photo', 'kb to mb image', 'mb to kb', 'mb to kb converter'],
+  },
+  {
+    route: '/reduce-image-size-in-kb',
+    label: 'Reduce Image Size in KB (20KB–100KB)',
+    patterns: ['reduce image size in kb', 'reduce photo size in kb', 'reduce img size in kb'],
+  },
+  {
+    route: '/compress-jpg',
+    label: 'Compress JPG & JPEG Images Online Free',
+    patterns: ['compress jpg', 'compress jpeg', 'jpg compressor', 'jpg size reducer'],
+  },
+  {
+    route: '/compress-png',
+    label: 'Compress PNG Images Online Free',
+    patterns: ['compress png', 'png compressor', 'png size reducer'],
+  },
+  {
     route: '/tools/image-size-reducer',
-    label: 'Image Size Reducer in KB (20KB–100KB)',
-    patterns: ['image size reducer', 'img size reducer', 'reduce image size', 'reduce photo size', 'compress image', 'image compressor', 'mb to kb', 'kb reducer', 'img size reduser', '50kb photo', '20kb photo', '100kb photo'],
+    label: 'Image Size Reducer in KB & MB (20KB–100KB)',
+    patterns: ['image size reducer', 'size reducer image', 'image reducer', 'img size reducer', 'reduce image size', 'reduce photo size', 'compress image', 'image compressor', 'kb reducer', 'img size reduser', '50kb photo', '20kb photo', '100kb photo'],
   },
   {
     route: '/pdf/jpg-to-pdf',
