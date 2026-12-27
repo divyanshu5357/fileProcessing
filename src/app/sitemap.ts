@@ -1,5 +1,6 @@
 import { MetadataRoute } from 'next';
 import { ALL_PDF_TOOLS } from '@/lib/toolRegistry';
+import { STANDALONE_TOOL_IDS } from '@/lib/seoData';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = 'https://www.gyanvatsala.in';
@@ -142,12 +143,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     'sign-pdf',
   ]);
 
-  const toolRoutes: MetadataRoute.Sitemap = ALL_PDF_TOOLS.map((tool) => ({
-    url: `${baseUrl}/pdf/${tool.id}`,
-    lastModified: new Date(),
-    changeFrequency: highPriorityTools.has(tool.id) ? 'daily' : 'weekly',
-    priority: highPriorityTools.has(tool.id) ? 0.95 : 0.8,
-  }));
+  const toolRoutes: MetadataRoute.Sitemap = ALL_PDF_TOOLS
+    .filter((tool) => !STANDALONE_TOOL_IDS.has(tool.id))
+    .map((tool) => ({
+      url: `${baseUrl}/pdf/${tool.id}`,
+      lastModified: new Date(),
+      changeFrequency: highPriorityTools.has(tool.id) ? 'daily' : 'weekly',
+      priority: highPriorityTools.has(tool.id) ? 0.95 : 0.8,
+    }));
 
   return [...staticRoutes, ...toolRoutes];
 }

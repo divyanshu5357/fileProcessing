@@ -240,6 +240,61 @@ export default function RootLayout({
           },
         ],
       },
+      {
+        '@type': 'ItemList',
+        '@id': 'https://www.gyanvatsala.in/#sitenavigation',
+        name: 'Primary Gyanvatsala Document & PDF Tools',
+        itemListElement: [
+          {
+            '@type': 'SiteNavigationElement',
+            position: 1,
+            name: 'Image to PDF Converter (JPG & PNG to PDF)',
+            url: 'https://www.gyanvatsala.in/pdf/jpg-to-pdf',
+          },
+          {
+            '@type': 'SiteNavigationElement',
+            position: 2,
+            name: 'Free Online PDF Editor Without Watermark',
+            url: 'https://www.gyanvatsala.in/tools/pdf-editor',
+          },
+          {
+            '@type': 'SiteNavigationElement',
+            position: 3,
+            name: 'Image Size Reducer in KB (20KB, 50KB, 100KB)',
+            url: 'https://www.gyanvatsala.in/tools/image-size-reducer',
+          },
+          {
+            '@type': 'SiteNavigationElement',
+            position: 4,
+            name: 'Compress PDF Under 100KB for Exams & Portals',
+            url: 'https://www.gyanvatsala.in/compress-pdf-under-100kb',
+          },
+          {
+            '@type': 'SiteNavigationElement',
+            position: 5,
+            name: 'Merge PDF Online Free',
+            url: 'https://www.gyanvatsala.in/pdf/merge-pdf',
+          },
+          {
+            '@type': 'SiteNavigationElement',
+            position: 6,
+            name: 'PDF to JPG / Images Converter',
+            url: 'https://www.gyanvatsala.in/pdf/pdf-to-jpg',
+          },
+          {
+            '@type': 'SiteNavigationElement',
+            position: 7,
+            name: 'PDF to Word Editable DOCX Converter',
+            url: 'https://www.gyanvatsala.in/pdf/pdf-to-word',
+          },
+          {
+            '@type': 'SiteNavigationElement',
+            position: 8,
+            name: 'Scan Studio FX — Make PDF Look Scanned',
+            url: 'https://www.gyanvatsala.in/scan-studio',
+          },
+        ],
+      },
     ],
   };
 

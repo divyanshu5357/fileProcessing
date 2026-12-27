@@ -50,7 +50,7 @@ import {
   getToolsForFileExtension,
   getFileCategory,
 } from '@/lib/toolRegistry';
-import { matchesSeoQuery } from '@/lib/seoData';
+import { matchesSeoQuery, resolveWorkIntentRoute } from '@/lib/seoData';
 import { activityService, UserActivityItem } from '@/lib/activityService';
 import { fileTransferService } from '@/lib/fileTransferService';
 import { fileManagerService } from '@/lib/fileManagerService';
@@ -111,9 +111,16 @@ export default function AuthenticatedWorkspace() {
     setActivities(activityService.getActivities());
     if (typeof window !== 'undefined') {
       const q = new URLSearchParams(window.location.search).get('q');
-      if (q) setSearchQuery(q);
+      if (q) {
+        const directMatch = resolveWorkIntentRoute(q);
+        if (directMatch) {
+          router.replace(directMatch.route);
+          return;
+        }
+        setSearchQuery(q);
+      }
     }
-  }, []);
+  }, [router]);
 
   // Cleanup object preview URL
   useEffect(() => {
@@ -328,6 +335,21 @@ export default function AuthenticatedWorkspace() {
 
     return matchesSearch && matchesCategory && matchesView;
   });
+
+  const directWorkMatch = searchQuery.trim()
+    ? resolveWorkIntentRoute(searchQuery)
+    : null;
+
+  const handleWorkspaceSearchKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (e.key !== 'Enter') return;
+    if (directWorkMatch) {
+      e.preventDefault();
+      router.push(directWorkMatch.route);
+    } else if (filteredTools.length > 0) {
+      e.preventDefault();
+      handleLaunchTool(filteredTools[0]);
+    }
+  };
 
   // Compatible tools for currently uploaded file
   const compatibleTools = activeFile
@@ -723,15 +745,27 @@ export default function AuthenticatedWorkspace() {
             </div>
 
             {/* Search Input */}
-            <div className="relative w-full md:w-72">
-              <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
-              <input
-                type="text"
-                placeholder="Search tools (e.g. Word, Excel, Scan...)"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-9 pr-4 py-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-xs text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500 transition"
-              />
+            <div className="w-full md:w-80 space-y-1.5">
+              <div className="relative">
+                <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                <input
+                  type="text"
+                  placeholder="Search task & press Enter (e.g. Image to PDF...)"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  onKeyDown={handleWorkspaceSearchKeyDown}
+                  className="w-full pl-9 pr-4 py-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-xs text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500 transition"
+                />
+              </div>
+              {directWorkMatch && (
+                <Link
+                  href={directWorkMatch.route}
+                  className="inline-flex items-center gap-1.5 text-[11px] font-bold text-blue-600 dark:text-blue-400 hover:underline px-1"
+                >
+                  <span>Open {directWorkMatch.label}</span>
+                  <ArrowRight className="w-3 h-3" />
+                </Link>
+              )}
             </div>
           </div>
 
@@ -770,8 +804,7 @@ export default function AuthenticatedWorkspace() {
               return (
                 <div
                   key={tool.id}
-                  onClick={() => handleLaunchTool(tool)}
-                  className="p-5 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-500 dark:hover:border-blue-400 shadow-sm hover:shadow-md transition flex flex-col justify-between group cursor-pointer"
+                  className="relative p-5 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-500 dark:hover:border-blue-400 shadow-sm hover:shadow-md transition flex flex-col justify-between group"
                 >
                   <div>
                     <div className="flex items-center justify-between mb-3">
@@ -784,7 +817,8 @@ export default function AuthenticatedWorkspace() {
                           e.stopPropagation();
                           toggleFavorite(tool.id);
                         }}
-                        className={`p-1 rounded-md cursor-pointer ${
+                        aria-label={`Favorite ${tool.name}`}
+                        className={`relative z-10 p-1 rounded-md cursor-pointer ${
                           isFav
                             ? 'text-amber-500'
                             : 'text-slate-300 hover:text-amber-400'
@@ -794,9 +828,20 @@ export default function AuthenticatedWorkspace() {
                       </button>
                     </div>
 
-                    <h3 className="font-black text-base text-slate-900 dark:text-slate-100 group-hover:text-blue-600 transition-colors">
-                      {tool.name}
-                    </h3>
+                    <Link
+                      href={tool.route}
+                      onClick={(e) => {
+                        if (activeFile) {
+                          e.preventDefault();
+                          handleLaunchTool(tool);
+                        }
+                      }}
+                      className="after:absolute after:inset-0 block focus:outline-none"
+                    >
+                      <h3 className="font-black text-base text-slate-900 dark:text-slate-100 group-hover:text-blue-600 transition-colors">
+                        {tool.name}
+                      </h3>
+                    </Link>
                     <p className="text-xs text-slate-500 mt-1 line-clamp-2">
                       {tool.description}
                     </p>

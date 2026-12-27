@@ -2,9 +2,10 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
-import { ToolDefinition, PdfToolId } from '@/types/document';
+import { useRouter } from 'next/navigation';
+import { PdfToolId } from '@/types/document';
 import { ALL_PDF_TOOLS, getToolsByCategory } from '@/lib/toolRegistry';
-import { matchesSeoQuery } from '@/lib/seoData';
+import { getCanonicalToolHref, matchesSeoQuery, resolveWorkIntentRoute } from '@/lib/seoData';
 import { ConversionCard } from './ConversionCard';
 import {
   Search,
@@ -22,10 +23,11 @@ import {
 } from 'lucide-react';
 
 interface PdfToolsHubProps {
-  onSelectTool: (toolId: PdfToolId) => void;
+  onSelectTool?: (toolId: PdfToolId) => void;
 }
 
 export function PdfToolsHub({ onSelectTool }: PdfToolsHubProps) {
+  const router = useRouter();
   const [searchQuery, setSearchQuery] = useState('');
 
   const toPdfTools = getToolsByCategory('to-pdf');
@@ -42,6 +44,18 @@ export function PdfToolsHub({ onSelectTool }: PdfToolsHubProps) {
         )
       )
     : null;
+  const directMatch = searchQuery.trim() ? resolveWorkIntentRoute(searchQuery) : null;
+
+  const handleSearchKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (e.key !== 'Enter') return;
+    if (directMatch) {
+      e.preventDefault();
+      router.push(directMatch.route);
+    } else if (filteredTools && filteredTools.length > 0) {
+      e.preventDefault();
+      router.push(getCanonicalToolHref(filteredTools[0].id));
+    }
+  };
 
   return (
     <div className="w-full max-w-7xl mx-auto px-4 py-10 flex flex-col gap-12">
@@ -65,18 +79,34 @@ export function PdfToolsHub({ onSelectTool }: PdfToolsHubProps) {
           <Search className="w-4 h-4 text-[#64748B] dark:text-[#94A3B8] absolute left-3.5 top-1/2 -translate-y-1/2" />
           <input
             type="text"
-            placeholder="Search tools (e.g. PDF editor, IMG to PDF, Compress, Merge...)"
+            placeholder="Search tools & press Enter (e.g. Image to PDF, PDF editor...)"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
+            onKeyDown={handleSearchKeyDown}
             className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-[#CBD5E1] dark:border-[#475569] bg-white dark:bg-[#111827] text-xs text-[#0F172A] dark:text-[#F8FAFC] placeholder-[#64748B] dark:placeholder-[#94A3B8] shadow-xs focus:outline-none focus:ring-2 focus:ring-[#2563EB] dark:focus:ring-[#3B82F6] transition-all"
           />
+          {directMatch && (
+            <Link
+              href={directMatch.route}
+              className="mt-2 inline-flex items-center gap-1.5 text-xs font-bold text-[#2563EB] dark:text-[#60A5FA] hover:underline"
+            >
+              <span>Direct Match: Open {directMatch.label}</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
+          )}
         </div>
 
         {/* Featured Hero Banners: PDF Assembler & PDF Editor */}
         <div className="mt-6 w-full max-w-4xl grid grid-cols-1 md:grid-cols-2 gap-4">
           {/* PDF Assembler Card */}
-          <div
-            onClick={() => onSelectTool('pdf-assembler')}
+          <Link
+            href="/tools/pdf-assembler"
+            onClick={(e) => {
+              if (onSelectTool) {
+                e.preventDefault();
+                onSelectTool('pdf-assembler');
+              }
+            }}
             className="p-5 rounded-2xl bg-gradient-to-r from-blue-700 via-indigo-600 to-cyan-600 text-white shadow-lg flex items-center justify-between gap-4 cursor-pointer hover:opacity-95 transition-all select-none hover:scale-[1.01]"
           >
             <div className="flex items-center gap-3.5 text-left">
@@ -103,11 +133,17 @@ export function PdfToolsHub({ onSelectTool }: PdfToolsHubProps) {
               <span>Assemble</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </div>
-          </div>
+          </Link>
 
           {/* PDF Editor Card */}
-          <div
-            onClick={() => onSelectTool('pdf-editor')}
+          <Link
+            href="/tools/pdf-editor"
+            onClick={(e) => {
+              if (onSelectTool) {
+                e.preventDefault();
+                onSelectTool('pdf-editor');
+              }
+            }}
             className="p-5 rounded-2xl bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 text-white shadow-lg flex items-center justify-between gap-4 cursor-pointer hover:opacity-95 transition-all select-none hover:scale-[1.01]"
           >
             <div className="flex items-center gap-3.5 text-left">
@@ -134,7 +170,7 @@ export function PdfToolsHub({ onSelectTool }: PdfToolsHubProps) {
               <span>Edit</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </div>
-          </div>
+          </Link>
         </div>
 
         {/* Scan Studio Featured Banner */}
@@ -191,7 +227,7 @@ export function PdfToolsHub({ onSelectTool }: PdfToolsHubProps) {
               <ConversionCard
                 key={tool.id}
                 tool={tool}
-                onClick={() => onSelectTool(tool.id)}
+                onClick={onSelectTool ? () => onSelectTool(tool.id) : undefined}
               />
             ))}
           </div>
@@ -222,7 +258,7 @@ export function PdfToolsHub({ onSelectTool }: PdfToolsHubProps) {
                   <ConversionCard
                     key={tool.id}
                     tool={tool}
-                    onClick={() => onSelectTool(tool.id)}
+                    onClick={onSelectTool ? () => onSelectTool(tool.id) : undefined}
                   />
                 ))}
               </div>
@@ -249,7 +285,7 @@ export function PdfToolsHub({ onSelectTool }: PdfToolsHubProps) {
                   <ConversionCard
                     key={tool.id}
                     tool={tool}
-                    onClick={() => onSelectTool(tool.id)}
+                    onClick={onSelectTool ? () => onSelectTool(tool.id) : undefined}
                   />
                 ))}
               </div>
@@ -283,7 +319,7 @@ export function PdfToolsHub({ onSelectTool }: PdfToolsHubProps) {
                 <ConversionCard
                   key={tool.id}
                   tool={tool}
-                  onClick={() => onSelectTool(tool.id)}
+                  onClick={onSelectTool ? () => onSelectTool(tool.id) : undefined}
                 />
               ))}
             </div>

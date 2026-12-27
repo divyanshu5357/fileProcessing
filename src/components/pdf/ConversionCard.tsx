@@ -3,6 +3,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { ToolDefinition } from '@/types/document';
+import { getCanonicalToolHref } from '@/lib/seoData';
 import {
   Image,
   FileText,
@@ -33,7 +34,7 @@ import {
 
 interface ConversionCardProps {
   tool: ToolDefinition;
-  onClick: (tool: ToolDefinition) => void;
+  onClick?: (tool: ToolDefinition) => void;
 }
 
 const ICON_MAP: Record<string, React.ElementType> = {
@@ -165,16 +166,7 @@ const ACCENT_STYLES: Record<string, { bg: string; text: string; border: string; 
 export function ConversionCard({ tool, onClick }: ConversionCardProps) {
   const IconComponent = ICON_MAP[tool.iconName] || FileText;
   const accent = ACCENT_STYLES[tool.accentColor] || ACCENT_STYLES.blue;
-  const href =
-    tool.id === 'pdf-editor'
-      ? '/tools/pdf-editor'
-      : tool.id === 'pdf-assembler'
-        ? '/tools/pdf-assembler'
-        : tool.id === 'compress-image'
-          ? '/tools/image-size-reducer'
-          : ['convert-image', 'resize-image', 'crop-image'].includes(tool.id)
-            ? '/image-converter'
-            : `/pdf/${tool.id}`;
+  const href = getCanonicalToolHref(tool.id);
 
   return (
     <Link

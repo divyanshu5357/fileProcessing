@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { auth } from '@/lib/auth';
 import { verifyIsSoleAdmin } from '@/lib/adminSecurity';
 import { ALL_PDF_TOOLS } from '@/lib/toolRegistry';
-import { SITE_BASE_URL } from '@/lib/seoData';
+import { SITE_BASE_URL, STANDALONE_TOOL_IDS } from '@/lib/seoData';
 
 const INDEXNOW_KEY = 'gvs2026indexnow89f4a2c1';
 
@@ -27,6 +27,11 @@ export async function POST(req: NextRequest) {
       `${SITE_BASE_URL}/tools/image-size-reducer`,
       `${SITE_BASE_URL}/tools/pdf-assembler`,
       `${SITE_BASE_URL}/tools/canvas-editor`,
+      `${SITE_BASE_URL}/compress-pdf-under-100kb`,
+      `${SITE_BASE_URL}/compress-pdf-under-200kb-for-upsc`,
+      `${SITE_BASE_URL}/resize-image-for-gov-exam`,
+      `${SITE_BASE_URL}/resize-photo-signature-for-ssc-cgl`,
+      `${SITE_BASE_URL}/neet-passport-photo-maker-with-name-and-date`,
       `${SITE_BASE_URL}/pdf`,
       `${SITE_BASE_URL}/scan-studio`,
       `${SITE_BASE_URL}/image-converter`,
@@ -34,9 +39,13 @@ export async function POST(req: NextRequest) {
       `${SITE_BASE_URL}/workspace`,
       `${SITE_BASE_URL}/pricing`,
       `${SITE_BASE_URL}/about`,
+      `${SITE_BASE_URL}/contact`,
       `${SITE_BASE_URL}/privacy`,
+      `${SITE_BASE_URL}/terms`,
       `${SITE_BASE_URL}/llms.txt`,
-      ...ALL_PDF_TOOLS.map((t) => `${SITE_BASE_URL}/pdf/${t.id}`),
+      ...ALL_PDF_TOOLS
+        .filter((t) => !STANDALONE_TOOL_IDS.has(t.id))
+        .map((t) => `${SITE_BASE_URL}/pdf/${t.id}`),
     ];
 
     const res = await fetch('https://api.indexnow.org/indexnow', {

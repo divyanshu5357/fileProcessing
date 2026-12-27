@@ -32,6 +32,20 @@ export interface ToolSeoProfile {
 
 export const SITE_BASE_URL = 'https://www.gyanvatsala.in';
 
+/**
+ * Tool IDs whose canonical pages are standalone hubs (`/tools/...`, `/scan-studio`, `/image-converter`)
+ * rather than `/pdf/[tool]`. Excluded from `/pdf/[tool]` static params, sitemap, and IndexNow.
+ */
+export const STANDALONE_TOOL_IDS = new Set([
+  'pdf-editor',
+  'pdf-assembler',
+  'scan-studio',
+  'compress-image',
+  'resize-image',
+  'crop-image',
+  'convert-image',
+]);
+
 export const GLOBAL_SEARCH_KEYWORDS: string[] = [
   // Exact Brand & Brand + Intent cluster
   'Gyanvatsala',
@@ -1169,6 +1183,201 @@ export const TOOL_SEO_PROFILES: Record<string, ToolSeoProfile> = {
     ],
     relatedLinks: RELATED_DEFAULTS,
   },
+  'scan-studio': {
+    id: 'scan-studio',
+    route: '/scan-studio',
+    canonicalUrl: `${SITE_BASE_URL}/scan-studio`,
+    breadcrumbParent: { name: 'All Tools', href: '/pdf' },
+    seoTitle: 'Scan Studio — Make PDF Look Scanned Online Free (No Watermark)',
+    metaDescription:
+      'Make clean digital PDFs and images look physically scanned with realistic paper grain, subtle rotational tilt, photocopier contrast, and noise locally in your browser.',
+    h1: 'Scan Studio — Make PDF & Images Look Scanned Online',
+    subtitle:
+      'Transform born-digital PDFs and certificates into realistic analog scanner output with adjustable skew, toner grain, and paper warmth—100% offline in your browser.',
+    keywords: [
+      'make PDF look scanned',
+      'look scanned online',
+      'scan effect generator',
+      'photocopier effect PDF',
+      'scan pdf online free',
+      'scanner simulator',
+      'realistic scan PDF',
+      'Gyanvatsala Scan Studio',
+    ],
+    alternateNames: ['LookScanned Alternative', 'Make PDF Look Scanned', 'Scan Effect PDF Generator'],
+    overview:
+      'Scan Studio FX replicates flatbed scanner optics right inside your browser canvas without printing and re-scanning paper. Adjust rotational jitter, paper texture warmth, border shadow, contrast, and DPI resolution for multi-page PDFs with zero server uploads.',
+    highlights: [
+      'Realistic flatbed scanner paper texture, edge vignetting, and subtle page tilt',
+      'Export multi-page scanned PDFs or high-res PNG/JPG page archives privately',
+      'Works 100% client-side in WebAssembly—your confidential agreements never leave your device',
+    ],
+    howToTitle: 'How to Make a PDF Look Scanned Without Printing',
+    howToSteps: [
+      {
+        name: 'Upload PDF or Document Images',
+        text: 'Drop your digital PDF, signed contract, or document image into Scan Studio.',
+      },
+      {
+        name: 'Tune Scanner Optics & Tilt',
+        text: 'Customize paper texture, subtle rotational skew, contrast, and toner noise live.',
+      },
+      {
+        name: 'Export Scanned PDF',
+        text: 'Generate and download your realistic scanned PDF directly without watermarks.',
+      },
+    ],
+    faqs: [
+      {
+        question: 'How can I make a PDF look scanned without using a printer?',
+        answer:
+          'Upload your PDF to Gyanvatsala Scan Studio, choose a scanner preset or fine-tune tilt and paper grain, and export a realistic scanned PDF in seconds.',
+      },
+      {
+        question: 'Is Scan Studio safe for confidential legal or financial documents?',
+        answer:
+          'Yes. Rendering, rotation, noise filters, and PDF re-assembly execute exclusively inside your local browser memory with zero file uploads.',
+      },
+      {
+        question: 'Can I customize page tilt, blur, and black-and-white photocopier look?',
+        answer:
+          'Yes. You can toggle grayscale photocopier mode, adjust DPI clarity, tweak contrast/brightness, and randomize slight page rotation per page.',
+      },
+      {
+        question: 'Does Gyanvatsala add any watermark to scanned PDFs?',
+        answer:
+          'No. Every scanned PDF downloaded from Scan Studio is completely clean and watermark-free.',
+      },
+    ],
+    relatedLinks: RELATED_DEFAULTS,
+  },
+  'image-converter': {
+    id: 'image-converter',
+    route: '/image-converter',
+    canonicalUrl: `${SITE_BASE_URL}/image-converter`,
+    breadcrumbParent: { name: 'All Tools', href: '/workspace' },
+    seoTitle: 'Online Image Converter — WebP, PNG, JPG, SVG & Resize Studio',
+    metaDescription:
+      'Convert images between JPG, PNG, WebP, BMP, and SVG or convert images to PDF online for free. Batch resize, crop, and optimize privately in your browser.',
+    h1: 'Online Image Converter, Resizer & Cropper — JPG, PNG, WebP & PDF',
+    subtitle:
+      'Fast batch image format converter, pixel dimension resizer, and PDF creator running locally inside your browser without uploading photos.',
+    keywords: [
+      'image converter',
+      'convert image online',
+      'webp to png',
+      'png to jpg',
+      'jpg to webp',
+      'resize image pixels',
+      'crop image online',
+      'batch image converter',
+      'Gyanvatsala',
+    ],
+    alternateNames: ['Convert Image Online', 'WebP PNG JPG Converter', 'Batch Image Converter'],
+    overview:
+      'Convert transparent PNGs, modern WebP assets, and mobile JPEGs across formats in batches or turn multiple images into PDF documents cleanly using hardware-accelerated HTML5 Canvas.',
+    highlights: [
+      'Convert between JPG, PNG, WebP, BMP, and SVG in a single batch workflow',
+      'Pair format conversion with KB compression or pixel resizing for web and portals',
+      'Zero server uploads—instant browser conversion with full color fidelity',
+    ],
+    howToTitle: 'How to Convert & Resize Images Online Free',
+    howToSteps: [
+      {
+        name: 'Choose Format or Conversion Card',
+        text: 'Select Image Converter, Image Size Reducer, or JPG to PDF from the hub.',
+      },
+      {
+        name: 'Select Photos or Batch Images',
+        text: 'Load one or more JPG, PNG, WebP, or SVG files directly from your device.',
+      },
+      {
+        name: 'Convert & Download Instantly',
+        text: 'Export individual converted images or bundle multiple outputs into a ZIP archive.',
+      },
+    ],
+    faqs: [
+      {
+        question: 'Can I convert WebP or PNG photos to baseline JPG for upload forms?',
+        answer:
+          'Yes. Gyanvatsala converts WebP and PNG files into universal baseline JPEG format compatible with all Indian government and job portals.',
+      },
+      {
+        question: 'Does batch image conversion upload my photos to a server?',
+        answer:
+          'No. All image decoding and encoding runs locally inside your browser canvas.',
+      },
+      {
+        question: 'How do I shrink an image below 50KB or 20KB after converting?',
+        answer:
+          'Open our Image Size Reducer tool linked directly from the hub and enter your exact KB target.',
+      },
+    ],
+    relatedLinks: RELATED_DEFAULTS,
+  },
+  'image-tools': {
+    id: 'image-tools',
+    route: '/image-tools',
+    canonicalUrl: `${SITE_BASE_URL}/image-tools`,
+    breadcrumbParent: { name: 'All Tools', href: '/workspace' },
+    seoTitle: 'Image Studio — Passport Photo Maker, EXIF Remover, Crop & Compress',
+    metaDescription:
+      'Free online Image Studio to compress photos in KB, crop passport photos for India/US visas, inspect and strip EXIF GPS metadata, resize, and rotate privately.',
+    h1: 'Image Studio — Compress KB, Passport Photo Maker, Crop & EXIF Privacy',
+    subtitle:
+      'All-in-one browser image workbench for passport photos, EXIF GPS metadata removal, batch pixel resizing, cropping, and exact KB compression.',
+    keywords: [
+      'image tools',
+      'passport photo maker online',
+      'exif remover',
+      'remove GPS metadata from photo',
+      'crop passport photo',
+      'image resizer online',
+      'batch image compressor',
+      'Gyanvatsala',
+    ],
+    alternateNames: ['Gyanvatsala Image Studio', 'Passport Photo & EXIF Tool', 'Browser Image Editor'],
+    overview:
+      'Edit and prepare photos locally in one lightweight workspace: switch between KB compression, passport size templates, EXIF camera/location stripping, rotation, screenshot beautification, and bulk ZIP exports.',
+    highlights: [
+      'Built-in passport size presets and custom millimeter/inch crop templates',
+      'EXIF Privacy Inspector strips camera serial, timestamp, and GPS location tags',
+      '100% browser-based processing—personal photos never leave your device',
+    ],
+    howToTitle: 'How to Edit, Crop & Clean Images in Image Studio',
+    howToSteps: [
+      {
+        name: 'Drop Your Image Queue',
+        text: 'Drag one or multiple photos onto the dropzone inside Image Studio.',
+      },
+      {
+        name: 'Pick Resize, Passport, Crop, or EXIF Tool',
+        text: 'Choose the adjustment tab in the right sidebar to preview edits live.',
+      },
+      {
+        name: 'Download Clean Output',
+        text: 'Export single edited images, multi-file ZIP archives, or combined PDFs.',
+      },
+    ],
+    faqs: [
+      {
+        question: 'Can I remove GPS location and EXIF metadata before sharing photos?',
+        answer:
+          'Yes. Use the Metadata panel inside Image Studio to inspect existing EXIF tags and export a clean photo with location data stripped.',
+      },
+      {
+        question: 'Does Image Studio include Indian passport and exam photo templates?',
+        answer:
+          'Yes. Switch to the Passport panel or use our dedicated Gov Exam Photo & Signature Resizer presets.',
+      },
+      {
+        question: 'Are photos uploaded to any cloud server during editing?',
+        answer:
+          'Never. Every crop, resize, compress, and metadata strip runs completely offline in browser memory.',
+      },
+    ],
+    relatedLinks: RELATED_DEFAULTS,
+  },
 };
 
 // Build fallback SEO profiles for every remaining tool in ALL_PDF_TOOLS cleanly
@@ -1486,4 +1695,211 @@ export function buildToolPageMetadata(profileId: string): Metadata {
       images: ['https://www.gyanvatsala.in/twitter-image'],
     },
   };
+}
+
+/**
+ * Returns the single canonical route URL for any internal tool ID.
+ */
+export function getCanonicalToolHref(toolId: string): string {
+  switch (toolId) {
+    case 'pdf-editor':
+      return '/tools/pdf-editor';
+    case 'pdf-assembler':
+      return '/tools/pdf-assembler';
+    case 'compress-image':
+    case 'image-size-reducer':
+      return '/tools/image-size-reducer';
+    case 'scan-studio':
+      return '/scan-studio';
+    case 'canvas-editor':
+      return '/tools/canvas-editor';
+    case 'convert-image':
+    case 'resize-image':
+    case 'crop-image':
+      return '/image-converter';
+    case 'image-tools':
+      return '/image-tools';
+    default:
+      return `/pdf/${toolId}`;
+  }
+}
+
+const WORK_INTENT_ROUTES: { route: string; label: string; patterns: string[] }[] = [
+  {
+    route: '/compress-pdf-under-100kb',
+    label: 'Compress PDF Under 100KB (SSC / UPSC / Exams)',
+    patterns: ['compress pdf under 100kb', 'pdf under 100kb', '100kb pdf', 'compress pdf 100kb', 'ssc pdf', 'ibps pdf'],
+  },
+  {
+    route: '/compress-pdf-under-200kb-for-upsc',
+    label: 'Compress PDF Under 200KB for UPSC',
+    patterns: ['compress pdf under 200kb', 'compress pdf 200kb', 'upsc pdf', '200kb pdf'],
+  },
+  {
+    route: '/resize-photo-signature-for-ssc-cgl',
+    label: 'Resize Photo & Signature for SSC CGL',
+    patterns: ['ssc cgl photo', 'ssc photo', 'ssc signature', 'resize photo signature for ssc'],
+  },
+  {
+    route: '/neet-passport-photo-maker-with-name-and-date',
+    label: 'NEET Passport Photo Maker with Name & Date',
+    patterns: ['neet photo', 'neet passport', 'name and date photo', 'passport photo name date'],
+  },
+  {
+    route: '/resize-image-for-gov-exam',
+    label: 'Gov Exam Photo & Signature Resizer (20KB–50KB)',
+    patterns: ['gov exam photo', 'govt exam photo', 'signature resizer', 'exam photo resizer', '10kb to 20kb', '20kb to 50kb'],
+  },
+  {
+    route: '/tools/pdf-editor',
+    label: 'Free Online PDF Editor Without Watermark',
+    patterns: ['pdf editor', 'edit pdf', 'online pdf editor', 'free pdf editor', 'pdf editer', 'eddit pdf', 'modify pdf', 'annotate pdf', 'pdf text editor'],
+  },
+  {
+    route: '/tools/image-size-reducer',
+    label: 'Image Size Reducer in KB (20KB–100KB)',
+    patterns: ['image size reducer', 'img size reducer', 'reduce image size', 'reduce photo size', 'compress image', 'image compressor', 'mb to kb', 'kb reducer', 'img size reduser', '50kb photo', '20kb photo', '100kb photo'],
+  },
+  {
+    route: '/pdf/jpg-to-pdf',
+    label: 'Image / JPG to PDF Converter',
+    patterns: ['image to pdf', 'img to pdf', 'jpg to pdf', 'jpeg to pdf', 'png to pdf', 'photo to pdf', 'pic to pdf', 'pictures to pdf', 'imge to pdf'],
+  },
+  {
+    route: '/pdf/pdf-to-jpg',
+    label: 'PDF to JPG / Images Converter',
+    patterns: ['pdf to jpg', 'pdf to jpeg', 'pdf to png', 'pdf to image', 'pdf to images', 'pdf to img'],
+  },
+  {
+    route: '/pdf/pdf-to-word',
+    label: 'PDF to Word (.docx) Converter',
+    patterns: ['pdf to word', 'pdf to docx', 'pdf to doc', 'pdf to wrod'],
+  },
+  {
+    route: '/pdf/word-to-pdf',
+    label: 'Word to PDF Converter',
+    patterns: ['word to pdf', 'docx to pdf', 'doc to pdf', 'wrod to pdf'],
+  },
+  {
+    route: '/pdf/compress-pdf',
+    label: 'Compress PDF File Size',
+    patterns: ['compress pdf', 'compres pdf', 'reduce pdf', 'shrink pdf', 'pdf compressor', 'pdf size reducer'],
+  },
+  {
+    route: '/pdf/merge-pdf',
+    label: 'Merge & Combine PDFs',
+    patterns: ['merge pdf', 'combine pdf', 'join pdf', 'marge pdf'],
+  },
+  {
+    route: '/pdf/split-pdf',
+    label: 'Split & Extract PDF Pages',
+    patterns: ['split pdf', 'spilt pdf', 'cut pdf', 'separate pdf', 'extract pdf pages'],
+  },
+  {
+    route: '/tools/pdf-assembler',
+    label: 'Visual PDF Assembler (Reorder Pages)',
+    patterns: ['pdf assembler', 'assemble pdf', 'reorder pdf', 'organize pdf pages', 'rearrange pdf'],
+  },
+  {
+    route: '/scan-studio',
+    label: 'Scan Studio — Make PDF Look Scanned',
+    patterns: ['scan studio', 'look scanned', 'make pdf look scanned', 'scan pdf', 'photocopier effect', 'scanner effect'],
+  },
+  {
+    route: '/pdf/protect-pdf',
+    label: 'Protect PDF with Password',
+    patterns: ['protect pdf', 'lock pdf', 'password pdf', 'encrypt pdf'],
+  },
+  {
+    route: '/pdf/unlock-pdf',
+    label: 'Unlock PDF (Remove Password)',
+    patterns: ['unlock pdf', 'remove pdf password', 'decrypt pdf'],
+  },
+  {
+    route: '/pdf/sign-pdf',
+    label: 'Sign PDF Online Free',
+    patterns: ['sign pdf', 'esign pdf', 'signature pdf', 'add signature to pdf'],
+  },
+  {
+    route: '/pdf/watermark-pdf',
+    label: 'Add Watermark to PDF',
+    patterns: ['watermark pdf', 'add watermark'],
+  },
+  {
+    route: '/pdf/rotate-pdf',
+    label: 'Rotate PDF Pages',
+    patterns: ['rotate pdf'],
+  },
+  {
+    route: '/pdf/excel-to-pdf',
+    label: 'Excel to PDF Converter',
+    patterns: ['excel to pdf', 'xlsx to pdf', 'xls to pdf', 'csv to pdf'],
+  },
+  {
+    route: '/pdf/pdf-to-excel',
+    label: 'PDF to Excel Converter',
+    patterns: ['pdf to excel', 'pdf to xlsx'],
+  },
+  {
+    route: '/pdf/powerpoint-to-pdf',
+    label: 'PowerPoint to PDF Converter',
+    patterns: ['powerpoint to pdf', 'ppt to pdf', 'pptx to pdf'],
+  },
+  {
+    route: '/pdf/pdf-to-powerpoint',
+    label: 'PDF to PowerPoint Converter',
+    patterns: ['pdf to powerpoint', 'pdf to ppt', 'pdf to pptx'],
+  },
+  {
+    route: '/pdf/delete-pdf-pages',
+    label: 'Delete PDF Pages',
+    patterns: ['delete pdf pages', 'remove pdf pages', 'delete pages'],
+  },
+  {
+    route: '/pdf/page-numbers',
+    label: 'Add Page Numbers to PDF',
+    patterns: ['page numbers', 'add page numbers'],
+  },
+  {
+    route: '/pdf/extract-images',
+    label: 'Extract Images from PDF',
+    patterns: ['extract images', 'extract pdf images'],
+  },
+  {
+    route: '/image-converter',
+    label: 'Image Converter, Resize & Crop Studio',
+    patterns: ['image converter', 'convert image', 'webp to png', 'png to jpg', 'heic to jpg', 'resize image', 'crop image'],
+  },
+  {
+    route: '/tools/canvas-editor',
+    label: 'Canvas Document & Resume Editor',
+    patterns: ['canvas editor', 'resume maker', 'certificate editor'],
+  },
+];
+
+/**
+ * Resolves a free-form user work query (e.g. "image to pdf", "pdf editor", "merge pdf")
+ * directly to the corresponding dedicated canonical tool URL.
+ */
+export function resolveWorkIntentRoute(rawQuery: string): { route: string; label: string } | null {
+  const q = rawQuery.trim().toLowerCase().replace(/[_/]+/g, ' ').replace(/\s+/g, ' ');
+  if (q.length < 3) return null;
+
+  for (const item of WORK_INTENT_ROUTES) {
+    if (item.patterns.some((p) => q === p || q.includes(p))) {
+      return { route: item.route, label: item.label };
+    }
+  }
+
+  const slugCandidate = q.replace(/\s+/g, '-');
+  const resolved = resolveCanonicalToolSlug(slugCandidate);
+  if (resolved) {
+    const profile = getToolSeoProfile(resolved);
+    return {
+      route: getCanonicalToolHref(resolved),
+      label: profile.h1,
+    };
+  }
+
+  return null;
 }

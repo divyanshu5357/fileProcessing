@@ -10,39 +10,53 @@ import {
   Minimize2,
   FileText,
   ScanLine,
+  Layers,
+  Images,
 } from 'lucide-react';
 
 interface HeroTaskPill {
   label: string;
   href: string;
   title: string;
-  iconName: 'pen' | 'reduce' | 'jpg' | 'compress' | 'word' | 'scan';
+  iconName: 'pen' | 'reduce' | 'jpg' | 'compress' | 'word' | 'scan' | 'merge' | 'pdf2jpg';
 }
 
 const HERO_TASK_PILLS: HeroTaskPill[] = [
   {
-    label: 'Edit PDF Free',
+    label: 'Online PDF Editor',
     href: '/tools/pdf-editor',
     title: 'Free Online PDF Editor Without Watermark',
     iconName: 'pen',
   },
   {
-    label: 'Resize Photo to 20KB–100KB',
+    label: 'Image to PDF',
+    href: '/pdf/jpg-to-pdf',
+    title: 'JPG to PDF & Image to PDF Converter',
+    iconName: 'jpg',
+  },
+  {
+    label: 'Reduce Photo to 20KB–100KB',
     href: '/tools/image-size-reducer',
     title: 'Reduce Image Size in KB for Exam & Government Forms',
     iconName: 'reduce',
   },
   {
-    label: 'JPG to PDF',
-    href: '/pdf/jpg-to-pdf',
-    title: 'JPG to PDF & PNG to PDF Converter',
-    iconName: 'jpg',
+    label: 'Compress PDF Under 100KB',
+    href: '/compress-pdf-under-100kb',
+    title: 'Compress PDF Under 100KB for Exam & Portal Uploads',
+    iconName: 'compress',
   },
   {
-    label: 'Compress PDF',
-    href: '/pdf/compress-pdf',
-    title: 'Compress PDF File Size Without Losing Quality',
-    iconName: 'compress',
+    label: 'Merge PDF Free',
+    href: '/pdf/merge-pdf',
+    title: 'Merge & Combine Multiple PDF Files Online Free',
+    iconName: 'merge',
+  },
+  {
+    label: 'PDF to JPG',
+    href: '/pdf/pdf-to-jpg',
+    title: 'Convert PDF Pages to High-Res JPG & PNG Images',
+    iconName: 'pdf2jpg',
   },
   {
     label: 'PDF to Word',
@@ -51,9 +65,9 @@ const HERO_TASK_PILLS: HeroTaskPill[] = [
     iconName: 'word',
   },
   {
-    label: 'Scan Studio',
+    label: 'Scan Studio FX',
     href: '/scan-studio',
-    title: 'Scan Effect Simulator (Scan Studio FX)',
+    title: 'Scan Effect Simulator — Make PDF Look Scanned',
     iconName: 'scan',
   },
 ];
@@ -68,6 +82,10 @@ function renderPillIcon(iconName: HeroTaskPill['iconName']) {
       return <FileImage className="w-3.5 h-3.5 text-blue-600 dark:text-blue-400" />;
     case 'compress':
       return <Minimize2 className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />;
+    case 'merge':
+      return <Layers className="w-3.5 h-3.5 text-purple-600 dark:text-purple-400" />;
+    case 'pdf2jpg':
+      return <Images className="w-3.5 h-3.5 text-cyan-600 dark:text-cyan-400" />;
     case 'word':
       return <FileText className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />;
     case 'scan':

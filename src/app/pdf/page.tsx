@@ -5,22 +5,18 @@ import { useRouter } from 'next/navigation';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 import { PdfToolsHub } from '@/components/pdf/PdfToolsHub';
-import { DedicatedToolWorkspace } from '@/components/pdf/DedicatedToolWorkspace';
-import { PdfToolId, MainCategory } from '@/types/document';
+import { MainCategory } from '@/types/document';
 import { PrivacyBanner } from '@/components/PrivacyBanner';
 import { KeyboardShortcutsModal } from '@/components/KeyboardShortcutsModal';
 
 export default function PdfToolsPage() {
   const router = useRouter();
-  const [selectedTool, setSelectedTool] = useState<PdfToolId | null>(null);
   const [privacyModalOpen, setPrivacyModalOpen] = useState(false);
   const [shortcutsModalOpen, setShortcutsModalOpen] = useState(false);
 
   const handleSelectCategory = (category: MainCategory) => {
     if (category === 'image-tools') {
       router.push('/');
-    } else if (category === 'pdf-tools') {
-      setSelectedTool(null);
     } else if (category === 'scan-studio') {
       router.push('/scan-studio');
     } else if (category === 'document-converter') {
@@ -43,15 +39,7 @@ export default function PdfToolsPage() {
       />
 
       <main className="flex-1 flex flex-col">
-        {selectedTool ? (
-          <DedicatedToolWorkspace
-            toolId={selectedTool}
-            onBack={() => setSelectedTool(null)}
-            onSelectOtherTool={(id) => setSelectedTool(id)}
-          />
-        ) : (
-          <PdfToolsHub onSelectTool={(toolId) => setSelectedTool(toolId)} />
-        )}
+        <PdfToolsHub />
       </main>
 
       <Footer />
