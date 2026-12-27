@@ -19,8 +19,8 @@ import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 
 const STATS = [
-  { label: 'Private Web Utilities', value: '39+', note: 'PDF, Image, OCR & Scan FX' },
-  { label: 'Cloud Server Uploads', value: '0 KB', note: 'In-Browser RAM & WebAssembly' },
+  { label: 'Private Web Utilities', value: '39+', note: 'PDF, Image, Convert & Scan' },
+  { label: 'Cloud Server Uploads', value: '0 KB', note: 'Processed Locally on Device' },
   { label: 'Export Watermarks', value: 'Zero', note: 'Clean Portal-Ready Output' },
   { label: 'Exam KB Calibration', value: '10–200KB', note: 'SSC, UPSC, IBPS & NEET' },
 ];
@@ -29,16 +29,16 @@ const ARCHITECTURE_PILLARS = [
   {
     icon: ShieldCheck,
     accent: 'text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 border-emerald-500/20',
-    title: 'Zero-Upload WebAssembly Engine',
+    title: 'Zero-Upload Browser Privacy',
     description:
-      'PDF editing, merging, splitting, and KB compression execute inside your browser sandbox so Aadhaar cards, PAN PDFs, and contracts stay on your device.',
+      'PDF editing, merging, splitting, and KB compression run directly inside your browser so Aadhaar cards, PAN PDFs, and personal records never leave your device.',
   },
   {
     icon: Languages,
     accent: 'text-indigo-600 dark:text-indigo-400 bg-indigo-500/10 border-indigo-500/20',
-    title: 'Smart Hindi & Unicode Recovery',
+    title: 'Clean Hindi & Multilingual Word Export',
     description:
-      'Automatically repairs visual-left Devanagari matras and broken subset font conjuncts using client-side Hindi+English LSTM OCR during PDF-to-Word conversion.',
+      'Preserves Devanagari matras and repairs broken Hindi document fonts during PDF-to-Word conversion so legal affidavits and Hindi forms open cleanly in Microsoft Word.',
   },
   {
     icon: Gauge,
@@ -50,19 +50,17 @@ const ARCHITECTURE_PILLARS = [
   {
     icon: ScanLine,
     accent: 'text-amber-600 dark:text-amber-400 bg-amber-500/10 border-amber-500/20',
-    title: 'Analog Scan Studio Optics',
+    title: 'Authentic Scan Effects',
     description:
-      'Transform born-digital forms into realistic desk-scanned documents with custom paper grain, rotational skew, and contrast curves via HTML5 Canvas.',
+      'Give clean digital forms a natural desk-scanned look with realistic paper texture, subtle alignment tilt, and balanced contrast directly in your browser.',
   },
 ];
 
-const STACK_TAGS = [
-  'Next.js App Router',
-  'TypeScript',
-  'WebAssembly & PDF.js',
-  'HTML5 Canvas',
-  'Tesseract Devanagari OCR',
-  'Tailwind CSS',
+const CREATOR_HIGHLIGHTS = [
+  'Privacy-First Design',
+  'Zero Watermarks',
+  'Instant Browser Processing',
+  'No Forced Sign-Up',
 ];
 
 const FEATURED_UTILITIES = [
@@ -130,7 +128,7 @@ export default function AboutPage() {
             </h1>
 
             <p className="text-sm sm:text-lg text-[#4E5360] dark:text-[#9DA3AE] leading-relaxed max-w-2xl mx-auto">
-              Gyanvatsala combines in-browser WebAssembly PDF editing, exact KB image optimization, Hindi Devanagari OCR recovery, and photocopier scan optics inside a single workspace with zero watermarks and zero forced sign-ups.
+              Gyanvatsala brings fast PDF editing, exact KB image resizing, clean Hindi &amp; English Word conversions, and realistic scan effects into one calm workspace—with zero watermarks and zero forced sign-ups.
             </p>
 
             <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
@@ -198,16 +196,16 @@ export default function AboutPage() {
                 </div>
 
                 <p className="text-sm sm:text-base text-[#4E5360] dark:text-[#CBD5E1] leading-relaxed">
-                  I built <strong>Gyanvatsala.in</strong> after watching students and job applicants struggle with restrictive portal uploads—compressing mark sheets under 100KB for SSC, UPSC, and IBPS portals, adding Name &amp; Date strips for NEET photos, or fixing garbled Hindi PDF conversions without paying for bloated software or risking personal documents on unknown servers.
+                  I created <strong>Gyanvatsala.in</strong> with a simple goal: making everyday document and image tasks fast, reliable, and genuinely private. Whether students are sizing passport photos and certificates for exam portals, professionals are merging and signing PDFs, or anyone needs a clean file conversion without watermarks—everything works right inside your browser without handing personal documents over to unknown servers.
                 </p>
 
                 <div className="flex flex-wrap gap-2">
-                  {STACK_TAGS.map((tag) => (
+                  {CREATOR_HIGHLIGHTS.map((badge) => (
                     <span
-                      key={tag}
-                      className="px-3 py-1 rounded-full text-[11px] font-mono font-semibold bg-[#F7F8FA] dark:bg-[#182032] border border-[#E2E6F0] dark:border-[#28334E] text-[#3B50B2] dark:text-[#93A5F5]"
+                      key={badge}
+                      className="px-3 py-1 rounded-full text-xs font-semibold bg-[#F7F8FA] dark:bg-[#182032] border border-[#E2E6F0] dark:border-[#28334E] text-[#3B50B2] dark:text-[#93A5F5]"
                     >
-                      {tag}
+                      {badge}
                     </span>
                   ))}
                 </div>
@@ -215,7 +213,7 @@ export default function AboutPage() {
 
               <div className="lg:col-span-4 flex flex-col gap-3 p-5 rounded-2xl bg-[#F7F8FA] dark:bg-[#151B2B] border border-[#E2E6F0] dark:border-[#242E45]">
                 <p className="text-xs font-bold uppercase tracking-wider text-[#4E5360] dark:text-[#9DA3AE]">
-                  Connect &amp; Verify Source
+                  Connect with the Creator
                 </p>
                 <a
                   href="https://github.com/divyanshu5357"
@@ -243,7 +241,7 @@ export default function AboutPage() {
 
                 <div className="pt-2 border-t border-[#E2E6F0] dark:border-[#242E45] flex items-center gap-2 text-[11px] text-[#4E5360] dark:text-[#9DA3AE]">
                   <Lock className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
-                  <span>Operated cleanly from India • HTTPS &amp; Local WASM</span>
+                  <span>Operated in India • Encrypted &amp; Private by Default</span>
                 </div>
               </div>
             </div>
