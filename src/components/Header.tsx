@@ -234,6 +234,14 @@ export function Header({
             Pricing
           </Link>
 
+          {/* About */}
+          <Link
+            href="/about"
+            className="px-3 py-2 rounded-lg text-sm font-medium text-[#20232B] dark:text-[#F8FAFC] hover:text-[#536BCE] dark:hover:text-[#93A5F5] hover:bg-[#F7F8FA] dark:hover:bg-[#1A2030] transition-colors"
+          >
+            About
+          </Link>
+
           {/* Admin Console Link for Sole Administrator */}
           {user?.role === 'admin' && (
             <Link
@@ -339,6 +347,12 @@ export function Header({
               className="p-2 rounded-lg text-sm font-medium text-[#20232B] dark:text-[#F8FAFC] hover:bg-[#F7F8FA] dark:hover:bg-[#1A2030]"
             >
               Pricing
+            </Link>
+            <Link
+              href="/about"
+              className="p-2 rounded-lg text-sm font-medium text-[#20232B] dark:text-[#F8FAFC] hover:bg-[#F7F8FA] dark:hover:bg-[#1A2030]"
+            >
+              About
             </Link>
             {user?.role === 'admin' && (
               <Link

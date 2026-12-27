@@ -9,11 +9,12 @@ function applySecurityHeaders(res: NextResponse): NextResponse {
   // Modern Content-Security-Policy tailored for Next.js, Google OAuth, Neon, Render, S3, and Razorpay
   const cspDirectives = [
     "default-src 'self'",
-    "script-src 'self' 'unsafe-eval' 'unsafe-inline' https://apis.google.com https://accounts.google.com https://checkout.razorpay.com",
+    "script-src 'self' 'unsafe-eval' 'wasm-unsafe-eval' 'unsafe-inline' https://apis.google.com https://accounts.google.com https://checkout.razorpay.com https://cdn.jsdelivr.net",
     "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
     "font-src 'self' https://fonts.gstatic.com data:",
     "img-src 'self' data: blob: https:",
-    "connect-src 'self' https://accounts.google.com https://*.neon.tech https://*.onrender.com https://*.razorpay.com https://api.razorpay.com https://*.amazonaws.com https://*.r2.cloudflarestorage.com http://127.0.0.1:8000 http://localhost:8000",
+    "connect-src 'self' https://cdn.jsdelivr.net https://accounts.google.com https://*.neon.tech https://*.onrender.com https://*.razorpay.com https://api.razorpay.com https://*.amazonaws.com https://*.r2.cloudflarestorage.com http://127.0.0.1:8000 http://localhost:8000",
+    "worker-src 'self' blob:",
     "frame-src 'self' https://accounts.google.com https://api.razorpay.com https://checkout.razorpay.com",
     "object-src 'none'",
     "base-uri 'self'",
