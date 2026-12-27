@@ -49,7 +49,7 @@ export async function POST(req: NextRequest) {
       `${SITE_BASE_URL}/llms.txt`,
       ...ALL_PDF_TOOLS
         .filter((t) => !STANDALONE_TOOL_IDS.has(t.id))
-        .map((t) => `${SITE_BASE_URL}/pdf/${t.id}`),
+        .map((t) => `${SITE_BASE_URL}/${t.id}`),
     ];
 
     const res = await fetch('https://api.indexnow.org/indexnow', {

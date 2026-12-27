@@ -24,10 +24,10 @@ export function CapabilitiesSection() {
       description: 'Edit, convert, merge, split, and compress standard documents with full layout preservation.',
       icon: FileText,
       tools: [
-        { name: 'PDF to Word Converter', href: '/pdf/pdf-to-word', note: 'Native DOCX' },
-        { name: 'Compress PDF File Size', href: '/pdf/compress-pdf', note: 'Up to 80% smaller' },
-        { name: 'Merge PDF Pages', href: '/pdf/merge-pdf', note: 'Sequence control' },
-        { name: 'Split & Extract Pages', href: '/pdf/split-pdf', note: 'Page ranges' },
+        { name: 'PDF to Word Converter', href: '/pdf-to-word', note: 'Native DOCX' },
+        { name: 'Compress PDF File Size', href: '/compress-pdf', note: 'Up to 80% smaller' },
+        { name: 'Merge PDF Pages', href: '/merge-pdf', note: 'Sequence control' },
+        { name: 'Split & Extract Pages', href: '/split-pdf', note: 'Page ranges' },
       ],
     },
     {
@@ -35,7 +35,7 @@ export function CapabilitiesSection() {
       description: 'Convert images to PDF, reduce photo size in exact KB or MB, crop, and strip EXIF metadata.',
       icon: ImageIcon,
       tools: [
-        { name: 'Image to PDF (JPG / PNG)', href: '/pdf/jpg-to-pdf', note: 'IMG to PDF' },
+        { name: 'Image to PDF (JPG / PNG)', href: '/jpg-to-pdf', note: 'IMG to PDF' },
         { name: 'Image Size Reducer (KB / MB)', href: '/tools/image-size-reducer', note: '20KB–500KB' },
         { name: 'Image Format Converter', href: '/image-converter', note: 'WebP, PNG, JPG' },
         { name: 'EXIF Strip & Passport Photo', href: '/image-tools', note: 'Full Studio' },
@@ -58,8 +58,8 @@ export function CapabilitiesSection() {
       icon: PenTool,
       tools: [
         { name: 'Interactive PDF Editor', href: '/tools/pdf-editor', note: 'Direct canvas' },
-        { name: 'Digital Signatures', href: '/pdf/sign-pdf', note: 'Vector ink' },
-        { name: 'Watermark & Branding', href: '/pdf/watermark-pdf', note: 'Draft/Confidential' },
+        { name: 'Digital Signatures', href: '/sign-pdf', note: 'Vector ink' },
+        { name: 'Watermark & Branding', href: '/watermark-pdf', note: 'Draft/Confidential' },
         { name: 'Multi-Document Assembler', href: '/tools/pdf-assembler', note: 'Binder workspace' },
       ],
     },

@@ -173,7 +173,7 @@ export default function RootLayout({
             name: 'JPG to PDF',
             applicationCategory: 'UtilitiesApplication',
             operatingSystem: 'Web Browser',
-            url: 'https://www.gyanvatsala.in/pdf/jpg-to-pdf',
+            url: 'https://www.gyanvatsala.in/jpg-to-pdf',
             description: 'Combine JPG, PNG, and WebP images into a single ordered PDF file directly inside your browser.',
           },
           {
@@ -181,7 +181,7 @@ export default function RootLayout({
             name: 'PDF to Word',
             applicationCategory: 'BusinessApplication',
             operatingSystem: 'Web Browser',
-            url: 'https://www.gyanvatsala.in/pdf/pdf-to-word',
+            url: 'https://www.gyanvatsala.in/pdf-to-word',
             description: 'Convert PDF documents to editable Microsoft Word DOCX files preserving layout and text structure.',
           },
           {
@@ -189,7 +189,7 @@ export default function RootLayout({
             name: 'Compress PDF',
             applicationCategory: 'UtilitiesApplication',
             operatingSystem: 'Web Browser',
-            url: 'https://www.gyanvatsala.in/pdf/compress-pdf',
+            url: 'https://www.gyanvatsala.in/compress-pdf',
             description: 'Compress PDF file size for online form portals and email attachments without visible quality loss.',
           },
           {
@@ -249,7 +249,7 @@ export default function RootLayout({
             '@type': 'SiteNavigationElement',
             position: 1,
             name: 'Image to PDF Converter (JPG & PNG to PDF)',
-            url: 'https://www.gyanvatsala.in/pdf/jpg-to-pdf',
+            url: 'https://www.gyanvatsala.in/jpg-to-pdf',
           },
           {
             '@type': 'SiteNavigationElement',
@@ -273,19 +273,19 @@ export default function RootLayout({
             '@type': 'SiteNavigationElement',
             position: 5,
             name: 'Merge PDF Online Free',
-            url: 'https://www.gyanvatsala.in/pdf/merge-pdf',
+            url: 'https://www.gyanvatsala.in/merge-pdf',
           },
           {
             '@type': 'SiteNavigationElement',
             position: 6,
             name: 'PDF to JPG / Images Converter',
-            url: 'https://www.gyanvatsala.in/pdf/pdf-to-jpg',
+            url: 'https://www.gyanvatsala.in/pdf-to-jpg',
           },
           {
             '@type': 'SiteNavigationElement',
             position: 7,
             name: 'PDF to Word Editable DOCX Converter',
-            url: 'https://www.gyanvatsala.in/pdf/pdf-to-word',
+            url: 'https://www.gyanvatsala.in/pdf-to-word',
           },
           {
             '@type': 'SiteNavigationElement',

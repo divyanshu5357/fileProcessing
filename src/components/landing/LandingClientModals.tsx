@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from 'react';
 import dynamic from 'next/dynamic';
 import { useRouter } from 'next/navigation';
+import { getCanonicalToolHref } from '@/lib/seoData';
 
 const PrivacyBanner = dynamic(
   () => import('@/components/PrivacyBanner').then((mod) => mod.PrivacyBanner),
@@ -26,7 +27,7 @@ export function LandingClientModals() {
       const tab = params.get('tab');
       const tool = params.get('tool');
       if (tab === 'pdf-tools' || tool) {
-        router.push(tool ? `/pdf/${tool}` : '/pdf');
+        router.push(tool ? getCanonicalToolHref(tool) : '/pdf');
       } else if (tab === 'scan-studio') {
         router.push('/scan-studio');
       } else if (tab === 'image-converter') {

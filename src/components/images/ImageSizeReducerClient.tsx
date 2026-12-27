@@ -270,7 +270,7 @@ export function ImageSizeReducerClient({
               {heroSubtitle ||
                 'Free, fast online Image Size Reducer for JPG, PNG & WebP photos. Compress to 20KB, 50KB, 100KB, or convert KB to MB directly in your browser—no signup required.'}{' '}
               Need to merge photos into a PDF instead? Try{' '}
-              <Link href="/pdf/jpg-to-pdf" className="text-[#2563EB] dark:text-[#60A5FA] font-semibold hover:underline">
+              <Link href="/jpg-to-pdf" className="text-[#2563EB] dark:text-[#60A5FA] font-semibold hover:underline">
                 Image to PDF
               </Link>
               .

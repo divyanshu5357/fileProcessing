@@ -30,7 +30,7 @@ const HERO_TASK_PILLS: HeroTaskPill[] = [
   },
   {
     label: 'Image to PDF',
-    href: '/pdf/jpg-to-pdf',
+    href: '/jpg-to-pdf',
     title: 'JPG to PDF & Image to PDF Converter',
     iconName: 'jpg',
   },
@@ -48,19 +48,19 @@ const HERO_TASK_PILLS: HeroTaskPill[] = [
   },
   {
     label: 'Merge PDF Free',
-    href: '/pdf/merge-pdf',
+    href: '/merge-pdf',
     title: 'Merge & Combine Multiple PDF Files Online Free',
     iconName: 'merge',
   },
   {
     label: 'PDF to JPG',
-    href: '/pdf/pdf-to-jpg',
+    href: '/pdf-to-jpg',
     title: 'Convert PDF Pages to High-Res JPG & PNG Images',
     iconName: 'pdf2jpg',
   },
   {
     label: 'PDF to Word',
-    href: '/pdf/pdf-to-word',
+    href: '/pdf-to-word',
     title: 'Convert PDF to Editable Word DOCX',
     iconName: 'word',
   },

@@ -1,16 +1,9 @@
 import { Suspense } from 'react';
 import type { Metadata } from 'next';
 import { notFound, permanentRedirect } from 'next/navigation';
-import { ALL_PDF_TOOLS, getToolById } from '@/lib/toolRegistry';
+import { getToolById } from '@/lib/toolRegistry';
 import { PdfToolId } from '@/types/document';
-import { buildToolPageMetadata, resolveCanonicalToolSlug, STANDALONE_TOOL_IDS } from '@/lib/seoData';
-import { ToolSeoSection } from '@/components/seo/ToolSeoSection';
-import ToolClientView from './ToolClientView';
-
-export function generateStaticParams() {
-  const ids = ALL_PDF_TOOLS.filter((t) => !STANDALONE_TOOL_IDS.has(t.id)).map((t) => t.id);
-  return ids.map((tool) => ({ tool }));
-}
+import { buildToolPageMetadata, getCanonicalToolHref, resolveCanonicalToolSlug } from '@/lib/seoData';
 
 export async function generateMetadata({
   params,
@@ -53,7 +46,11 @@ const STANDALONE_REDIRECTS: Record<string, string> = {
   'reduce-image-size': '/tools/image-size-reducer',
 };
 
-async function ToolContent({ params }: { params: Promise<{ tool: string }> }) {
+async function LegacyPdfToolRedirect({
+  params,
+}: {
+  params: Promise<{ tool: string }>;
+}): Promise<React.ReactNode> {
   const { tool } = await params;
   const normalized = tool.trim().toLowerCase().replace(/_/g, '-');
   if (STANDALONE_REDIRECTS[normalized]) {
@@ -63,28 +60,17 @@ async function ToolContent({ params }: { params: Promise<{ tool: string }> }) {
   if (!canonical) {
     notFound();
   }
-  if (STANDALONE_REDIRECTS[canonical]) {
-    permanentRedirect(STANDALONE_REDIRECTS[canonical]);
-  }
-  if (canonical !== tool) {
-    permanentRedirect(`/pdf/${canonical}`);
-  }
-
-  return (
-    <ToolClientView toolId={canonical as PdfToolId}>
-      <ToolSeoSection profileId={canonical} />
-    </ToolClientView>
-  );
+  permanentRedirect(STANDALONE_REDIRECTS[canonical] || getCanonicalToolHref(canonical));
 }
 
-export default function IndividualToolPage({
+export default function LegacyPdfToolPage({
   params,
 }: {
   params: Promise<{ tool: string }>;
 }) {
   return (
     <Suspense fallback={<div className="min-h-screen bg-[#F8FAFC] dark:bg-[#0F172A]" />}>
-      <ToolContent params={params} />
+      <LegacyPdfToolRedirect params={params} />
     </Suspense>
   );
 }

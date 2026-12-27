@@ -10,7 +10,7 @@ import { VisualWorkflow } from '@/components/landing/VisualWorkflow';
 import { CapabilitiesSection } from '@/components/landing/CapabilitiesSection';
 import { TrustSection } from '@/components/landing/TrustSection';
 import { ALL_PDF_TOOLS } from '@/lib/toolRegistry';
-import { GLOBAL_SEARCH_KEYWORDS, SITE_BASE_URL } from '@/lib/seoData';
+import { getCanonicalToolHref, GLOBAL_SEARCH_KEYWORDS, SITE_BASE_URL, STANDALONE_TOOL_IDS } from '@/lib/seoData';
 import { HeroTaskPills } from '@/components/landing/HeroTaskPills';
 import { HeroDropzoneSurface } from '@/components/landing/MotionPrimitives';
 import { SearchableToolDirectory } from '@/components/landing/SearchableToolDirectory';
@@ -212,19 +212,19 @@ export default function GyanvatsalaHomepage() {
                 '@type': 'ListItem',
                 position: 3,
                 name: 'Convert JPG & PNG Photos to PDF',
-                url: `${SITE_BASE_URL}/pdf/jpg-to-pdf`,
+                url: `${SITE_BASE_URL}/jpg-to-pdf`,
               },
               {
                 '@type': 'ListItem',
                 position: 4,
                 name: 'Compress PDF File Size',
-                url: `${SITE_BASE_URL}/pdf/compress-pdf`,
+                url: `${SITE_BASE_URL}/compress-pdf`,
               },
               {
                 '@type': 'ListItem',
                 position: 5,
                 name: 'Convert PDF to Editable Word (DOCX)',
-                url: `${SITE_BASE_URL}/pdf/pdf-to-word`,
+                url: `${SITE_BASE_URL}/pdf-to-word`,
               },
               {
                 '@type': 'ListItem',
@@ -232,12 +232,14 @@ export default function GyanvatsalaHomepage() {
                 name: 'Scan Studio FX Simulator',
                 url: `${SITE_BASE_URL}/scan-studio`,
               },
-              ...ALL_PDF_TOOLS.slice(0, 10).map((t, idx) => ({
-                '@type': 'ListItem',
-                position: idx + 7,
-                name: t.name,
-                url: `${SITE_BASE_URL}/pdf/${t.id}`,
-              })),
+              ...ALL_PDF_TOOLS.filter((t) => !STANDALONE_TOOL_IDS.has(t.id))
+                .slice(0, 10)
+                .map((t, idx) => ({
+                  '@type': 'ListItem',
+                  position: idx + 7,
+                  name: t.name,
+                  url: `${SITE_BASE_URL}${getCanonicalToolHref(t.id)}`,
+                })),
             ],
           };
 

@@ -170,7 +170,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const toolRoutes: MetadataRoute.Sitemap = ALL_PDF_TOOLS
     .filter((tool) => !STANDALONE_TOOL_IDS.has(tool.id))
     .map((tool) => ({
-      url: `${baseUrl}/pdf/${tool.id}`,
+      url: `${baseUrl}/${tool.id}`,
       lastModified: new Date(),
       changeFrequency: highPriorityTools.has(tool.id) ? 'daily' : 'weekly',
       priority: highPriorityTools.has(tool.id) ? 0.95 : 0.8,

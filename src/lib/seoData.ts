@@ -147,9 +147,9 @@ const RELATED_DEFAULTS: { label: string; href: string; tag: string }[] = [
   { label: 'KB to MB Photo Converter', href: '/kb-to-mb-converter', tag: 'KB ↔ MB' },
   { label: 'Compress JPG Online Free', href: '/compress-jpg', tag: 'JPG' },
   { label: 'Compress PNG Online Free', href: '/compress-png', tag: 'PNG' },
-  { label: 'Gov Exam Photo & Sign Resizer', href: '/resize-image-for-gov-exam', tag: '20–50KB' },
-  { label: 'SSC CGL Photo & Signature Resizer', href: '/resize-photo-signature-for-ssc-cgl', tag: 'SSC OTR' },
+  { label: 'Merge PDF Files Free', href: '/merge-pdf', tag: 'Merge' },
   { label: 'Compress PDF Under 100KB', href: '/compress-pdf-under-100kb', tag: '<100KB' },
+  { label: 'Online PDF Editor Without Watermark', href: '/tools/pdf-editor', tag: 'Edit PDF' },
 ];
 
 const IMAGE_REDUCER_USE_CASES: ToolUseCaseItem[] = [
@@ -275,8 +275,8 @@ export const TOOL_SEO_PROFILES: Record<string, ToolSeoProfile> = {
 
   'jpg-to-pdf': {
     id: 'jpg-to-pdf',
-    route: '/pdf/jpg-to-pdf',
-    canonicalUrl: `${SITE_BASE_URL}/pdf/jpg-to-pdf`,
+    route: '/jpg-to-pdf',
+    canonicalUrl: `${SITE_BASE_URL}/jpg-to-pdf`,
     breadcrumbParent: { name: 'PDF Tools', href: '/pdf' },
     seoTitle: 'JPG to PDF Converter Online Free – No Watermark, No Sign-Up',
     metaDescription:
@@ -811,8 +811,8 @@ export const TOOL_SEO_PROFILES: Record<string, ToolSeoProfile> = {
 
   'compress-pdf': {
     id: 'compress-pdf',
-    route: '/pdf/compress-pdf',
-    canonicalUrl: `${SITE_BASE_URL}/pdf/compress-pdf`,
+    route: '/compress-pdf',
+    canonicalUrl: `${SITE_BASE_URL}/compress-pdf`,
     breadcrumbParent: { name: 'PDF Tools', href: '/pdf' },
     seoTitle: 'Compress PDF Online Free – No Watermark, No Sign-Up',
     metaDescription:
@@ -886,7 +886,7 @@ export const TOOL_SEO_PROFILES: Record<string, ToolSeoProfile> = {
     id: 'compress-pdf-under-100kb',
     route: '/compress-pdf-under-100kb',
     canonicalUrl: `${SITE_BASE_URL}/compress-pdf-under-100kb`,
-    breadcrumbParent: { name: 'PDF Tools', href: '/pdf/compress-pdf' },
+    breadcrumbParent: { name: 'Compress PDF Tools', href: '/compress-pdf' },
     seoTitle: 'Compress PDF Under 100KB Free – SSC, UPSC & College Portals',
     metaDescription:
       'Reduce PDF file size under 100KB cleanly without losing text readability. Built for SSC, UPSC, IBPS, NTA & university portal document uploads with zero server uploads.',
@@ -960,8 +960,8 @@ export const TOOL_SEO_PROFILES: Record<string, ToolSeoProfile> = {
 
   'merge-pdf': {
     id: 'merge-pdf',
-    route: '/pdf/merge-pdf',
-    canonicalUrl: `${SITE_BASE_URL}/pdf/merge-pdf`,
+    route: '/merge-pdf',
+    canonicalUrl: `${SITE_BASE_URL}/merge-pdf`,
     breadcrumbParent: { name: 'PDF Tools', href: '/pdf' },
     seoTitle: 'Merge PDF Online Free – No Watermark, No Sign-Up',
     metaDescription:
@@ -1027,8 +1027,8 @@ export const TOOL_SEO_PROFILES: Record<string, ToolSeoProfile> = {
 
   'split-pdf': {
     id: 'split-pdf',
-    route: '/pdf/split-pdf',
-    canonicalUrl: `${SITE_BASE_URL}/pdf/split-pdf`,
+    route: '/split-pdf',
+    canonicalUrl: `${SITE_BASE_URL}/split-pdf`,
     breadcrumbParent: { name: 'PDF Tools', href: '/pdf' },
     seoTitle: 'Split PDF Pages Online Free — Extract Page Ranges Instantly',
     metaDescription:
@@ -1070,8 +1070,8 @@ export const TOOL_SEO_PROFILES: Record<string, ToolSeoProfile> = {
 
   'pdf-to-word': {
     id: 'pdf-to-word',
-    route: '/pdf/pdf-to-word',
-    canonicalUrl: `${SITE_BASE_URL}/pdf/pdf-to-word`,
+    route: '/pdf-to-word',
+    canonicalUrl: `${SITE_BASE_URL}/pdf-to-word`,
     breadcrumbParent: { name: 'PDF Tools', href: '/pdf' },
     seoTitle: 'PDF to Word Converter Free — Convert PDF to Editable DOCX',
     metaDescription:
@@ -1113,8 +1113,8 @@ export const TOOL_SEO_PROFILES: Record<string, ToolSeoProfile> = {
 
   'word-to-pdf': {
     id: 'word-to-pdf',
-    route: '/pdf/word-to-pdf',
-    canonicalUrl: `${SITE_BASE_URL}/pdf/word-to-pdf`,
+    route: '/word-to-pdf',
+    canonicalUrl: `${SITE_BASE_URL}/word-to-pdf`,
     breadcrumbParent: { name: 'PDF Tools', href: '/pdf' },
     seoTitle: 'Word to PDF Converter Free — Convert DOCX to PDF Online',
     metaDescription:
@@ -1155,8 +1155,8 @@ export const TOOL_SEO_PROFILES: Record<string, ToolSeoProfile> = {
 
   'pdf-to-jpg': {
     id: 'pdf-to-jpg',
-    route: '/pdf/pdf-to-jpg',
-    canonicalUrl: `${SITE_BASE_URL}/pdf/pdf-to-jpg`,
+    route: '/pdf-to-jpg',
+    canonicalUrl: `${SITE_BASE_URL}/pdf-to-jpg`,
     breadcrumbParent: { name: 'PDF Tools', href: '/pdf' },
     seoTitle: 'PDF to JPG Converter Free (300 DPI) – No Watermark, No Sign-Up',
     metaDescription:
@@ -1373,7 +1373,7 @@ export const TOOL_SEO_PROFILES: Record<string, ToolSeoProfile> = {
     id: 'compress-pdf-under-200kb-for-upsc',
     route: '/compress-pdf-under-200kb-for-upsc',
     canonicalUrl: `${SITE_BASE_URL}/compress-pdf-under-200kb-for-upsc`,
-    breadcrumbParent: { name: 'Compress PDF Tools', href: '/pdf/compress-pdf' },
+    breadcrumbParent: { name: 'Compress PDF Tools', href: '/compress-pdf' },
     seoTitle: 'Compress PDF Under 200KB for UPSC DAF, CSE & OTR Online Free',
     metaDescription:
       'Compress 10th matriculation, degree, caste/EWS certificates & ID proof PDFs strictly under 200KB for UPSC CSE Prelims, Mains DAF, NDA & CDS portals cleanly in-browser.',
@@ -1724,8 +1724,8 @@ for (const tool of ALL_PDF_TOOLS) {
     const altSlugTypo = cleanSlug.replace('-', ' ');
     TOOL_SEO_PROFILES[tool.id] = {
       id: tool.id,
-      route: `/pdf/${tool.id}`,
-      canonicalUrl: `${SITE_BASE_URL}/pdf/${tool.id}`,
+      route: `/${tool.id}`,
+      canonicalUrl: `${SITE_BASE_URL}/${tool.id}`,
       breadcrumbParent: { name: 'PDF Tools', href: '/pdf' },
       seoTitle: `${tool.name} Online Free — Private Browser Tool`,
       metaDescription: `${tool.shortDesc} Free, fast, and 100% private in-browser ${tool.name} with zero server uploads.`,
@@ -2058,7 +2058,7 @@ export function getCanonicalToolHref(toolId: string): string {
     case 'image-tools':
       return '/image-tools';
     default:
-      return `/pdf/${toolId}`;
+      return `/${toolId}`;
   }
 }
 
@@ -2119,37 +2119,37 @@ const WORK_INTENT_ROUTES: { route: string; label: string; patterns: string[] }[]
     patterns: ['image size reducer', 'size reducer image', 'image reducer', 'img size reducer', 'reduce image size', 'reduce photo size', 'compress image', 'image compressor', 'kb reducer', 'img size reduser', '50kb photo', '20kb photo', '100kb photo'],
   },
   {
-    route: '/pdf/jpg-to-pdf',
+    route: '/jpg-to-pdf',
     label: 'Image / JPG to PDF Converter',
     patterns: ['image to pdf', 'img to pdf', 'jpg to pdf', 'jpeg to pdf', 'png to pdf', 'photo to pdf', 'pic to pdf', 'pictures to pdf', 'imge to pdf'],
   },
   {
-    route: '/pdf/pdf-to-jpg',
+    route: '/pdf-to-jpg',
     label: 'PDF to JPG / Images Converter',
     patterns: ['pdf to jpg', 'pdf to jpeg', 'pdf to png', 'pdf to image', 'pdf to images', 'pdf to img'],
   },
   {
-    route: '/pdf/pdf-to-word',
+    route: '/pdf-to-word',
     label: 'PDF to Word (.docx) Converter',
     patterns: ['pdf to word', 'pdf to docx', 'pdf to doc', 'pdf to wrod'],
   },
   {
-    route: '/pdf/word-to-pdf',
+    route: '/word-to-pdf',
     label: 'Word to PDF Converter',
     patterns: ['word to pdf', 'docx to pdf', 'doc to pdf', 'wrod to pdf'],
   },
   {
-    route: '/pdf/compress-pdf',
+    route: '/compress-pdf',
     label: 'Compress PDF File Size',
     patterns: ['compress pdf', 'compres pdf', 'reduce pdf', 'shrink pdf', 'pdf compressor', 'pdf size reducer'],
   },
   {
-    route: '/pdf/merge-pdf',
+    route: '/merge-pdf',
     label: 'Merge & Combine PDFs',
     patterns: ['merge pdf', 'combine pdf', 'join pdf', 'marge pdf'],
   },
   {
-    route: '/pdf/split-pdf',
+    route: '/split-pdf',
     label: 'Split & Extract PDF Pages',
     patterns: ['split pdf', 'spilt pdf', 'cut pdf', 'separate pdf', 'extract pdf pages'],
   },
@@ -2164,62 +2164,62 @@ const WORK_INTENT_ROUTES: { route: string; label: string; patterns: string[] }[]
     patterns: ['scan studio', 'look scanned', 'make pdf look scanned', 'scan pdf', 'photocopier effect', 'scanner effect'],
   },
   {
-    route: '/pdf/protect-pdf',
+    route: '/protect-pdf',
     label: 'Protect PDF with Password',
     patterns: ['protect pdf', 'lock pdf', 'password pdf', 'encrypt pdf'],
   },
   {
-    route: '/pdf/unlock-pdf',
+    route: '/unlock-pdf',
     label: 'Unlock PDF (Remove Password)',
     patterns: ['unlock pdf', 'remove pdf password', 'decrypt pdf'],
   },
   {
-    route: '/pdf/sign-pdf',
+    route: '/sign-pdf',
     label: 'Sign PDF Online Free',
     patterns: ['sign pdf', 'esign pdf', 'signature pdf', 'add signature to pdf'],
   },
   {
-    route: '/pdf/watermark-pdf',
+    route: '/watermark-pdf',
     label: 'Add Watermark to PDF',
     patterns: ['watermark pdf', 'add watermark'],
   },
   {
-    route: '/pdf/rotate-pdf',
+    route: '/rotate-pdf',
     label: 'Rotate PDF Pages',
     patterns: ['rotate pdf'],
   },
   {
-    route: '/pdf/excel-to-pdf',
+    route: '/excel-to-pdf',
     label: 'Excel to PDF Converter',
     patterns: ['excel to pdf', 'xlsx to pdf', 'xls to pdf', 'csv to pdf'],
   },
   {
-    route: '/pdf/pdf-to-excel',
+    route: '/pdf-to-excel',
     label: 'PDF to Excel Converter',
     patterns: ['pdf to excel', 'pdf to xlsx'],
   },
   {
-    route: '/pdf/powerpoint-to-pdf',
+    route: '/powerpoint-to-pdf',
     label: 'PowerPoint to PDF Converter',
     patterns: ['powerpoint to pdf', 'ppt to pdf', 'pptx to pdf'],
   },
   {
-    route: '/pdf/pdf-to-powerpoint',
+    route: '/pdf-to-powerpoint',
     label: 'PDF to PowerPoint Converter',
     patterns: ['pdf to powerpoint', 'pdf to ppt', 'pdf to pptx'],
   },
   {
-    route: '/pdf/delete-pdf-pages',
+    route: '/delete-pdf-pages',
     label: 'Delete PDF Pages',
     patterns: ['delete pdf pages', 'remove pdf pages', 'delete pages'],
   },
   {
-    route: '/pdf/page-numbers',
+    route: '/page-numbers',
     label: 'Add Page Numbers to PDF',
     patterns: ['page numbers', 'add page numbers'],
   },
   {
-    route: '/pdf/extract-images',
+    route: '/extract-images',
     label: 'Extract Images from PDF',
     patterns: ['extract images', 'extract pdf images'],
   },

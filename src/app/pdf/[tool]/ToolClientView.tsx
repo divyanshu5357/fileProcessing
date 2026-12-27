@@ -6,6 +6,7 @@ import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 import { DedicatedToolWorkspace } from '@/components/pdf/DedicatedToolWorkspace';
 import { PdfToolId, MainCategory } from '@/types/document';
+import { getCanonicalToolHref } from '@/lib/seoData';
 import { PrivacyBanner } from '@/components/PrivacyBanner';
 import { KeyboardShortcutsModal } from '@/components/KeyboardShortcutsModal';
 
@@ -51,7 +52,7 @@ export default function ToolClientView({
           toolId={toolId}
           seoProfileId={seoProfileId}
           onBack={() => router.push('/pdf')}
-          onSelectOtherTool={(newId) => router.push(`/pdf/${newId}`)}
+          onSelectOtherTool={(newId) => router.push(getCanonicalToolHref(newId))}
         />
         {children}
       </main>

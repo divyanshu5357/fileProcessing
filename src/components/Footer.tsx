@@ -165,23 +165,74 @@ export function Footer({ onOpenPrivacyInfo }: FooterProps) {
             <Link href="/tools/image-size-reducer" className="hover:text-[#3B50B2] dark:hover:text-[#93A5F5] transition">
               Image Size Reducer (KB)
             </Link>
+            <Link href="/reduce-image-size-in-kb" className="hover:text-[#3B50B2] dark:hover:text-[#93A5F5] transition">
+              Reduce Image Size in KB
+            </Link>
+            <Link href="/kb-to-mb-converter" className="hover:text-[#3B50B2] dark:hover:text-[#93A5F5] transition">
+              KB to MB Converter
+            </Link>
+            <Link href="/compress-jpg" className="hover:text-[#3B50B2] dark:hover:text-[#93A5F5] transition">
+              Compress JPG
+            </Link>
+            <Link href="/compress-png" className="hover:text-[#3B50B2] dark:hover:text-[#93A5F5] transition">
+              Compress PNG
+            </Link>
             <Link href="/tools/pdf-editor" className="hover:text-[#3B50B2] dark:hover:text-[#93A5F5] transition">
               Free Online PDF Editor
             </Link>
-            <Link href="/pdf/merge-pdf" className="hover:text-[#3B50B2] dark:hover:text-[#93A5F5] transition">
+            <Link href="/merge-pdf" className="hover:text-[#3B50B2] dark:hover:text-[#93A5F5] transition">
               Merge PDF Free
             </Link>
-            <Link href="/pdf/compress-pdf" className="hover:text-[#3B50B2] dark:hover:text-[#93A5F5] transition">
+            <Link href="/compress-pdf" className="hover:text-[#3B50B2] dark:hover:text-[#93A5F5] transition">
               Compress PDF Size
             </Link>
-            <Link href="/pdf/jpg-to-pdf" className="hover:text-[#3B50B2] dark:hover:text-[#93A5F5] transition">
+            <Link href="/split-pdf" className="hover:text-[#3B50B2] dark:hover:text-[#93A5F5] transition">
+              Split PDF
+            </Link>
+            <Link href="/jpg-to-pdf" className="hover:text-[#3B50B2] dark:hover:text-[#93A5F5] transition">
               JPG to PDF Converter
             </Link>
-            <Link href="/pdf/pdf-to-jpg" className="hover:text-[#3B50B2] dark:hover:text-[#93A5F5] transition">
+            <Link href="/pdf-to-jpg" className="hover:text-[#3B50B2] dark:hover:text-[#93A5F5] transition">
               PDF to JPG Converter
             </Link>
-            <Link href="/pdf/pdf-to-word" className="hover:text-[#3B50B2] dark:hover:text-[#93A5F5] transition">
+            <Link href="/pdf-to-word" className="hover:text-[#3B50B2] dark:hover:text-[#93A5F5] transition">
               PDF to Word
+            </Link>
+            <Link href="/word-to-pdf" className="hover:text-[#3B50B2] dark:hover:text-[#93A5F5] transition">
+              Word to PDF
+            </Link>
+            <Link href="/excel-to-pdf" className="hover:text-[#3B50B2] dark:hover:text-[#93A5F5] transition">
+              Excel to PDF
+            </Link>
+            <Link href="/pdf-to-excel" className="hover:text-[#3B50B2] dark:hover:text-[#93A5F5] transition">
+              PDF to Excel
+            </Link>
+            <Link href="/powerpoint-to-pdf" className="hover:text-[#3B50B2] dark:hover:text-[#93A5F5] transition">
+              PowerPoint to PDF
+            </Link>
+            <Link href="/protect-pdf" className="hover:text-[#3B50B2] dark:hover:text-[#93A5F5] transition">
+              Protect PDF
+            </Link>
+            <Link href="/unlock-pdf" className="hover:text-[#3B50B2] dark:hover:text-[#93A5F5] transition">
+              Unlock PDF
+            </Link>
+            <Link href="/watermark-pdf" className="hover:text-[#3B50B2] dark:hover:text-[#93A5F5] transition">
+              Watermark PDF
+            </Link>
+            <Link href="/sign-pdf" className="hover:text-[#3B50B2] dark:hover:text-[#93A5F5] transition">
+              Sign PDF
+            </Link>
+            <Link href="/rotate-pdf" className="hover:text-[#3B50B2] dark:hover:text-[#93A5F5] transition">
+              Rotate PDF
+            </Link>
+            <Link href="/crop-pdf" className="hover:text-[#3B50B2] dark:hover:text-[#93A5F5] transition">
+              Crop PDF
+            </Link>
+            <Link href="/organize-pdf" className="hover:text-[#3B50B2] dark:hover:text-[#93A5F5] transition">
+              Organize PDF
+            </Link>
+            <Link href="/extract-images" className="hover:text-[#3B50B2] dark:hover:text-[#93A5F5] transition">
+              Extract PDF Images
             </Link>
             <Link href="/scan-studio" className="hover:text-[#3B50B2] dark:hover:text-[#93A5F5] transition">
               Scan Studio FX

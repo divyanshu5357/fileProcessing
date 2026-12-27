@@ -77,7 +77,7 @@ const FEATURED_UTILITIES = [
   {
     title: 'PDF to Editable Word (.docx)',
     tag: 'Hindi + Eng',
-    href: '/pdf/pdf-to-word',
+    href: '/pdf-to-word',
     desc: 'Layout reconstruction with Devanagari conjunct & font repair.',
   },
   {
