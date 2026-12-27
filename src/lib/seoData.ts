@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import { ALL_PDF_TOOLS } from '@/lib/toolRegistry';
 
 export interface ToolFaqItem {
@@ -105,17 +106,26 @@ export const GLOBAL_SEARCH_KEYWORDS: string[] = [
   'Scan Studio',
   'zero upload PDF tools',
   'private browser PDF editor',
+  'compress pdf under 100kb',
+  'compress pdf for ssc upsc',
+  'resize photo and signature for government exam',
+  'ssc photo 20kb to 50kb',
+  'signature resizer 10kb to 20kb',
+  'Divyanshu Pratap Singh',
+  'ssc cgl photo and signature resize 20kb 50kb',
+  'compress pdf under 200kb for upsc daf otr',
+  'neet passport photo maker with name and date',
 ];
 
 const RELATED_DEFAULTS: { label: string; href: string; tag: string }[] = [
-  { label: 'Online PDF Editor', href: '/tools/pdf-editor', tag: 'Edit Text' },
-  { label: 'Image to PDF (JPG / PNG)', href: '/pdf/jpg-to-pdf', tag: 'IMG to PDF' },
-  { label: 'Image Size Reducer (KB / MB)', href: '/tools/image-size-reducer', tag: '20KB–500KB' },
-  { label: 'Compress PDF Size', href: '/pdf/compress-pdf', tag: 'Reduce PDF' },
-  { label: 'Merge Multiple PDFs', href: '/pdf/merge-pdf', tag: 'Combine' },
-  { label: 'PDF to Word (DOCX)', href: '/pdf/pdf-to-word', tag: 'Convert' },
-  { label: 'Scan Studio Photocopier FX', href: '/scan-studio', tag: 'Scan Look' },
-  { label: 'Batch Image Converter', href: '/image-converter', tag: 'WebP/PNG' },
+  { label: 'SSC CGL Photo & Signature Resizer', href: '/resize-photo-signature-for-ssc-cgl', tag: '20–50KB' },
+  { label: 'UPSC PDF Compressor (<200KB)', href: '/compress-pdf-under-200kb-for-upsc', tag: '<200KB' },
+  { label: 'NEET Photo Maker (Name & Date)', href: '/neet-passport-photo-maker-with-name-and-date', tag: '10–200KB' },
+  { label: 'Compress PDF Under 100KB', href: '/compress-pdf-under-100kb', tag: '<100KB' },
+  { label: 'Gov Exam Photo & Sign Resizer', href: '/resize-image-for-gov-exam', tag: 'Exam JPG' },
+  { label: 'Online PDF Editor Without Watermark', href: '/tools/pdf-editor', tag: 'Edit PDF' },
+  { label: 'Merge PDF Files Online Free', href: '/pdf/merge-pdf', tag: 'Merge' },
+  { label: 'PDF to JPG (300 DPI)', href: '/pdf/pdf-to-jpg', tag: 'PDF to JPG' },
 ];
 
 export const TOOL_SEO_PROFILES: Record<string, ToolSeoProfile> = {
@@ -124,7 +134,7 @@ export const TOOL_SEO_PROFILES: Record<string, ToolSeoProfile> = {
     route: '/tools/pdf-editor',
     canonicalUrl: `${SITE_BASE_URL}/tools/pdf-editor`,
     breadcrumbParent: { name: 'PDF Tools', href: '/pdf' },
-    seoTitle: 'Free Online PDF Editor — Edit PDF Text, Images & Sign PDF',
+    seoTitle: 'Free Online PDF Editor – No Watermark, No Sign-Up',
     metaDescription:
       'Edit PDF text in place, move lines smoothly with snap guides, whiteout text, insert images, shapes, and signatures online for free with zero server uploads.',
     h1: 'Free Online PDF Editor — Edit PDF Text, Layout & Signatures',
@@ -202,7 +212,7 @@ export const TOOL_SEO_PROFILES: Record<string, ToolSeoProfile> = {
     route: '/pdf/jpg-to-pdf',
     canonicalUrl: `${SITE_BASE_URL}/pdf/jpg-to-pdf`,
     breadcrumbParent: { name: 'PDF Tools', href: '/pdf' },
-    seoTitle: 'Image to PDF (IMG & JPG to PDF) Converter — Free & Fast',
+    seoTitle: 'JPG to PDF Converter Online Free – No Watermark, No Sign-Up',
     metaDescription:
       'Convert IMG, JPG, JPEG, PNG, WebP, or BMP photos into one clean PDF document online free. Control A4/Letter size, margins, orientation & order in-browser.',
     h1: 'Image to PDF Converter — IMG, JPG & PNG to PDF',
@@ -283,7 +293,7 @@ export const TOOL_SEO_PROFILES: Record<string, ToolSeoProfile> = {
     route: '/tools/image-size-reducer',
     canonicalUrl: `${SITE_BASE_URL}/tools/image-size-reducer`,
     breadcrumbParent: { name: 'Image Tools', href: '/image-tools' },
-    seoTitle: 'Image Size Reducer in KB & MB — Compress IMG Online Free',
+    seoTitle: 'Reduce Image Size in KB Free (10KB–100KB) – No Watermark',
     metaDescription:
       'Free online Image Size Reducer (IMG compressor). Shrink JPG, JPEG, PNG, and WebP photos to exact 20KB, 50KB, 100KB, or 200KB sizes privately in your browser.',
     h1: 'Image Size Reducer — Compress Photos to Exact KB & MB',
@@ -348,14 +358,101 @@ export const TOOL_SEO_PROFILES: Record<string, ToolSeoProfile> = {
           'Select 50KB or 100KB in the target size presets, keep output format as JPEG or WebP, and optionally cap max width/height (such as 1200px or 800px). Our iterative compressor finds the highest visual quality that fits under your KB limit.',
       },
       {
-        question: 'Can I compress passport photos and signatures to 20KB?',
+        question: 'Can I compress passport photos and signatures to 20KB or 10KB?',
         answer:
-          'Yes! Choose the 20KB preset (or enter any exact KB target like 30KB or 40KB) to resize and compress signatures, passport photos, and exam upload images safely on your own device.',
+          'Yes! Choose the 10KB, 20KB, or 50KB preset (or enter any exact KB target like 15KB or 40KB) to resize and compress signatures, passport photos, and exam upload images safely on your own device.',
       },
       {
         question: 'Is this IMG size reducer free and private?',
         answer:
           'Yes. Everything executes locally using your browser Web Worker and Canvas engine, so personal documents and photos are never sent to external servers.',
+      },
+      {
+        question: 'Will output images work on SSC, UPSC, IBPS, and NEET exam portals?',
+        answer:
+          'Yes. Selecting JPEG output exports baseline JPG files accepted by Indian government portals (SSC, UPSC, IBPS, RRB, NTA) without transparency errors.',
+      },
+      {
+        question: 'Does Gyanvatsala add any watermark or reduce image clarity unnecessarily?',
+        answer:
+          'No. Gyanvatsala outputs 100% watermark-free images and uses binary quality tuning so text, facial details, and signatures stay crisp right up to your KB threshold.',
+      },
+    ],
+    relatedLinks: RELATED_DEFAULTS,
+  },
+
+  'resize-image-for-gov-exam': {
+    id: 'resize-image-for-gov-exam',
+    route: '/resize-image-for-gov-exam',
+    canonicalUrl: `${SITE_BASE_URL}/resize-image-for-gov-exam`,
+    breadcrumbParent: { name: 'Image Tools', href: '/tools/image-size-reducer' },
+    seoTitle: 'Resize Photo & Signature for SSC, UPSC, IBPS (20KB–50KB) Free',
+    metaDescription:
+      'Resize passport size photos to 20KB–50KB and signatures to 10KB–20KB in standard JPG for SSC, UPSC, IBPS, RRB, and NEET/JEE online forms privately in-browser.',
+    h1: 'Resize Photo & Signature for Government Exam Forms',
+    subtitle:
+      'Convert passport photos to 20KB–50KB and signatures to 10KB–20KB in clean JPG for SSC, UPSC, IBPS & NTA portals — 100% locally in your browser with zero server uploads.',
+    keywords: [
+      'resize photo and signature for government exam',
+      'reduce image size 20kb to 50kb ssc',
+      'signature resizer 10kb to 20kb',
+      'upsc ibps rrb photo size converter',
+      'passport photo reducer kb',
+      'neet jee photo resizer',
+    ],
+    alternateNames: [
+      'SSC Photo & Signature Resizer',
+      'UPSC Image Size Converter 20KB–50KB',
+      'Exam Form Photo KB Reducer',
+    ],
+    overview:
+      'Indian exam portals (SSC CGL/CHSL, UPSC CSE, IBPS, RRB, NEET, JEE, and state PSC websites) enforce strict file-weight caps—commonly 20KB to 50KB for passport photos and 10KB to 20KB for white-paper signatures—in standard JPG format. Gyanvatsala runs binary KB optimization right in your browser so your personal photos stay private on your device.',
+    highlights: [
+      'Dedicated 10KB, 20KB, 50KB, and custom KB presets tuned for SSC, UPSC, IBPS & NTA',
+      'Automatic conversion from PNG/WebP camera screenshots to portal-ready JPG',
+      'Percentage scaling and custom KB precision with live file-size verification',
+      '100% client-side browser processing — zero watermarks and zero server uploads',
+    ],
+    howToTitle: 'How to Resize Exam Photos & Signatures in 3 Steps',
+    howToSteps: [
+      {
+        name: 'Select Passport Photo or Signature',
+        text: 'Upload your passport photo or scanned signature in JPG, PNG, or WebP from phone or PC.',
+      },
+      {
+        name: 'Pick Exam KB Limit (10KB–50KB)',
+        text: 'Choose 20KB or 50KB (or enter 40KB) for passport photos, or pick 10KB–20KB for signatures.',
+      },
+      {
+        name: 'Download Baseline Exam JPG',
+        text: 'Click Compress & Reduce Now and save a crisp watermark-free JPG ready for portal upload.',
+      },
+    ],
+    faqs: [
+      {
+        question: 'What photo and signature size is required for SSC, UPSC, and IBPS exams?',
+        answer:
+          'Most Indian portals (SSC, UPSC, IBPS, RRB) require passport photos between 20KB and 50KB in JPG format, and scanned signatures between 10KB and 20KB.',
+      },
+      {
+        question: 'How do I resize a passport photo to 20KB–50KB without pixelation?',
+        answer:
+          'Select 40KB or 50KB as your desired target size and keep JPG format active. Gyanvatsala iteratively selects the highest JPEG quality that stays strictly inside the KB boundary.',
+      },
+      {
+        question: 'Can I resize my scanned signature to 10KB–20KB from mobile?',
+        answer:
+          'Yes! Select the 10KB or 20KB preset (or enter 15KB in custom Desired Size) directly from Chrome or Safari on your phone.',
+      },
+      {
+        question: 'Does this tool convert PNG/WebP screenshots into JPG for govt websites?',
+        answer:
+          'Yes. Setting Output Format to JPEG automatically converts PNG and WebP files into clean JPGs required by NIC and NTA forms.',
+      },
+      {
+        question: 'Are my personal IDs or passport photos uploaded to any cloud server?',
+        answer:
+          'Never. Compression runs inside your own browser RAM with zero server uploads, protecting sensitive student identity records.',
       },
     ],
     relatedLinks: RELATED_DEFAULTS,
@@ -366,16 +463,17 @@ export const TOOL_SEO_PROFILES: Record<string, ToolSeoProfile> = {
     route: '/pdf/compress-pdf',
     canonicalUrl: `${SITE_BASE_URL}/pdf/compress-pdf`,
     breadcrumbParent: { name: 'PDF Tools', href: '/pdf' },
-    seoTitle: 'Compress PDF Online Free — Reduce PDF File Size in KB & MB',
+    seoTitle: 'Compress PDF Online Free – No Watermark, No Sign-Up',
     metaDescription:
-      'Reduce PDF file size online without losing readability. Shrink large PDF documents in KB/MB for email and portals cleanly with zero server uploads.',
+      'Reduce PDF file size online without losing readability. Shrink large PDF documents in KB/MB for SSC, UPSC, email, and college portals cleanly with zero server uploads.',
     h1: 'Compress PDF — Reduce PDF File Size Online',
     subtitle:
-      'Shrink oversized PDFs for email attachments, visa portals, and academic uploads in seconds while keeping pages legible and completely private.',
+      'Shrink oversized PDFs for email attachments, SSC/UPSC exam portals, and academic uploads in seconds while keeping pages legible and completely private.',
     keywords: [
       'compress pdf',
       'reduce pdf file size',
       'pdf size reducer',
+      'compress pdf under 100kb',
       'compress pdf to 100kb',
       'compress pdf to 200kb',
       'shrink pdf online free',
@@ -387,21 +485,21 @@ export const TOOL_SEO_PROFILES: Record<string, ToolSeoProfile> = {
     alternateNames: [
       'PDF Compressor',
       'PDF Size Reducer',
-      'Compres PDF',
+      'Compress PDF Under 100KB',
       'Shrink PDF Free',
     ],
     overview:
-      'Large scanned PDFs and image-heavy reports quickly exceed attachment limits. Gyanvatsala’s Compress PDF engine optimizes embedded image resolution, object streams, and compression ratios directly in your browser.',
+      'Large scanned PDFs and image-heavy reports quickly exceed portal and email attachment limits. Gyanvatsala’s Compress PDF engine optimizes embedded image resolution, object streams, and compression ratios directly in your browser.',
     highlights: [
-      'Multiple compression presets from light optimization to maximum KB/MB reduction',
-      'Preserves sharp page dimensions and readable text',
-      'Private client-side processing — zero uploads for resumes, tax returns, or contracts',
+      'Recommended and Extreme compression profiles for tight KB/MB upload caps',
+      'Preserves sharp page dimensions and readable certificate text',
+      'Zero watermarks & 100% browser-local processing for mark sheets, resumes, and tax PDFs',
     ],
     howToTitle: 'How to Reduce PDF File Size Online',
     howToSteps: [
-      { name: 'Upload Large PDF', text: 'Drop any oversized PDF document into the workspace.' },
-      { name: 'Choose Compression Level', text: 'Pick balanced or strong compression depending on your MB/KB goal.' },
-      { name: 'Download Smaller PDF', text: 'Run compression and save your lightweight PDF instantly.' },
+      { name: 'Upload Large PDF', text: 'Drop any oversized PDF document or mark sheet into the workspace.' },
+      { name: 'Choose Compression Profile', text: 'Pick Recommended or Extreme compression depending on your MB/KB portal goal.' },
+      { name: 'Download Smaller PDF', text: 'Run compression and save your lightweight watermark-free PDF instantly.' },
     ],
     faqs: [
       {
@@ -410,9 +508,100 @@ export const TOOL_SEO_PROFILES: Record<string, ToolSeoProfile> = {
           'PDFs containing embedded scans or photos often shrink by 40% to 80% depending on image density and chosen compression preset.',
       },
       {
-        question: 'Are compressed PDFs safe for official submissions?',
+        question: 'Can I compress mark sheet or certificate PDFs under 100KB or 200KB?',
         answer:
-          'Yes. Files never leave your computer during compression and exports carry zero added watermarks.',
+          'Yes! Select Extreme Compression in settings (or use our dedicated Compress PDF Under 100KB page) to shrink heavy scans for strict portal upload caps.',
+      },
+      {
+        question: 'Are compressed PDFs safe for official exam and university submissions?',
+        answer:
+          'Yes. Files never leave your computer during local compression and exports carry zero added watermarks.',
+      },
+      {
+        question: 'Will QR codes or stamps on my certificate remain scannable?',
+        answer:
+          'Recommended mode preserves crisp clarity for stamps and QR codes while still dramatically cutting redundant PDF stream bloat.',
+      },
+      {
+        question: 'Does Compress PDF work on mobile phones without installing an app?',
+        answer:
+          'Yes. It runs directly in mobile browsers on Android and iOS with zero sign-up required.',
+      },
+    ],
+    relatedLinks: RELATED_DEFAULTS,
+  },
+
+  'compress-pdf-under-100kb': {
+    id: 'compress-pdf-under-100kb',
+    route: '/compress-pdf-under-100kb',
+    canonicalUrl: `${SITE_BASE_URL}/compress-pdf-under-100kb`,
+    breadcrumbParent: { name: 'PDF Tools', href: '/pdf/compress-pdf' },
+    seoTitle: 'Compress PDF Under 100KB Free – SSC, UPSC & College Portals',
+    metaDescription:
+      'Reduce PDF file size under 100KB cleanly without losing text readability. Built for SSC, UPSC, IBPS, NTA & university portal document uploads with zero server uploads.',
+    h1: 'Compress PDF Under 100KB Online Free',
+    subtitle:
+      'Shrink mark sheets, caste/income certificates & exam portal PDFs under 100KB cleanly for SSC, UPSC, IBPS & college portals — 100% private in-browser processing.',
+    keywords: [
+      'compress pdf under 100kb',
+      'reduce pdf size to 100kb for ssc upsc',
+      'pdf compressor 100kb online free',
+      'compress certificate pdf for college admission',
+      'compress marksheet pdf 100kb',
+    ],
+    alternateNames: [
+      'Compress PDF to 100KB',
+      'SSC PDF Compressor 100KB',
+      'UPSC PDF Size Reducer',
+    ],
+    overview:
+      'Competitive exam websites and university admission portals across India frequently reject mark sheets, domicile certificates, or category certificates larger than 100KB or 200KB. Gyanvatsala shrinks scanned PDFs directly inside your browser while maintaining clear readability and zero watermarks.',
+    highlights: [
+      'Pre-selected Extreme Compression mode tuned for tight 100KB–200KB exam portal rules',
+      'Preserves readable roll numbers, seals, and signatures cleanly',
+      'Works completely offline in-browser—no uploads of sensitive Aadhaar or PAN PDFs',
+      'Instant file preview and zero promotional watermarks',
+    ],
+    howToTitle: 'How to Compress a PDF Under 100KB in 3 Steps',
+    howToSteps: [
+      {
+        name: 'Upload Your Mark Sheet or Certificate PDF',
+        text: 'Select or drag your scanned PDF document directly from your phone or computer.',
+      },
+      {
+        name: 'Keep Extreme Compression Selected',
+        text: 'Our high-efficiency profile targets maximum KB savings suited for 100KB portal limits.',
+      },
+      {
+        name: 'Download & Upload to Portal',
+        text: 'Click Convert Now and download your lightweight watermark-free PDF instantly.',
+      },
+    ],
+    faqs: [
+      {
+        question: 'How do I compress a PDF under 100KB for SSC, UPSC, or IBPS forms?',
+        answer:
+          'Upload your PDF above with Extreme Compression active and run compression. Because everything runs locally in your browser, you get a smaller PDF ready for portal upload in seconds.',
+      },
+      {
+        question: 'Will my mark sheets or caste/income certificates become blurry?',
+        answer:
+          'Gyanvatsala balances downsampling and PDF stream optimization so important numbers, names, and stamps stay legible for verification.',
+      },
+      {
+        question: 'Are Aadhaar cards, PAN PDFs, or admit cards uploaded to a server?',
+        answer:
+          'No. Compression executes locally in browser memory—files stay on your device with zero cloud uploads.',
+      },
+      {
+        question: 'What if a multi-page certificate PDF is still over 100KB?',
+        answer:
+          'Consider splitting extra blank pages with Split PDF first, or extracting key pages and converting via Image Size Reducer (set exact 90KB) followed by JPG to PDF.',
+      },
+      {
+        question: 'Does Gyanvatsala add any watermark to the compressed PDF?',
+        answer:
+          'Never. Every file exported from Gyanvatsala.in is 100% watermark-free and registration-free.',
       },
     ],
     relatedLinks: RELATED_DEFAULTS,
@@ -423,41 +612,63 @@ export const TOOL_SEO_PROFILES: Record<string, ToolSeoProfile> = {
     route: '/pdf/merge-pdf',
     canonicalUrl: `${SITE_BASE_URL}/pdf/merge-pdf`,
     breadcrumbParent: { name: 'PDF Tools', href: '/pdf' },
-    seoTitle: 'Merge PDF Files Online Free — Combine PDFs in Exact Order',
+    seoTitle: 'Merge PDF Online Free – No Watermark, No Sign-Up',
     metaDescription:
-      'Merge multiple PDF documents into one unified PDF online for free. Drag to reorder files privately in your browser with zero uploads or watermarks.',
+      'Merge multiple PDF documents, 10th/12th mark sheets, and certificates into one clean PDF online free in your browser with zero uploads or watermarks.',
     h1: 'Merge PDF — Combine Multiple PDF Files Into One',
     subtitle:
-      'Join invoices, certificates, chapters, and reports into a single seamlessly ordered PDF right inside your browser.',
+      'Join invoices, 10th/12th mark sheets, certificates, and ID proofs into a single seamlessly ordered PDF right inside your browser.',
     keywords: [
       'merge pdf',
       'combine pdf files',
+      'combine certificates into one pdf',
       'join pdf online free',
       'pdf combiner',
       'merge two pdfs',
+      'merge marksheet pdf',
       'marge pdf',
       'merg pdf',
       'combain pdf',
     ],
     alternateNames: ['Combine PDF', 'Marge PDF', 'Join PDF Files', 'PDF Combiner'],
     overview:
-      'Quickly combine two or dozens of PDF files into one structured document without uploading confidential records to third-party clouds.',
+      'Quickly combine two or dozens of PDF mark sheets, certificates, and reports into one structured document without uploading confidential records to third-party clouds.',
     highlights: [
       'Drag-and-drop sequence ordering before merging',
-      'Preserves vector text, links, and page orientation',
-      'Instant client-side assembly with zero file limits from cloud queues',
+      'Preserves vector text, links, and original page orientation',
+      'Zero watermarks & instant browser-local assembly',
     ],
     howToTitle: 'How to Merge PDF Files Together',
     howToSteps: [
-      { name: 'Add Multiple PDFs', text: 'Select or drag all the PDF files you want to combine.' },
-      { name: 'Arrange File Order', text: 'Order files cleanly from first page bundle to last.' },
-      { name: 'Merge & Download', text: 'Click Convert Now to download one combined PDF file.' },
+      { name: 'Add Multiple PDFs', text: 'Select or drag all certificates or PDF files you want to combine.' },
+      { name: 'Arrange File Order', text: 'Order files cleanly from 10th mark sheet / cover page to last.' },
+      { name: 'Merge & Download', text: 'Click Convert Now to download one clean combined PDF file.' },
     ],
     faqs: [
+      {
+        question: 'How can I combine 10th, 12th mark sheets and certificates into one PDF?',
+        answer:
+          'Add all your certificate PDF files into the queue in your preferred sequence and click Convert Now to download one combined document ready for college counseling or HR portals.',
+      },
       {
         question: 'Can I rearrange pages across multiple PDFs while merging?',
         answer:
           'Yes! For page-level drag-and-drop and alternating interleaving across PDFs, also try our Visual PDF Assembler.',
+      },
+      {
+        question: 'Is there a watermark added when combining multiple PDFs?',
+        answer:
+          'No. Gyanvatsala.in never stamps watermarks onto merged certificates or official documents.',
+      },
+      {
+        question: 'What if my merged PDF exceeds 1MB or 100KB?',
+        answer:
+          'Pass your downloaded merged PDF into our Compress PDF Under 100KB tool right after merging to shrink total file size cleanly.',
+      },
+      {
+        question: 'Do merged files leave my device?',
+        answer:
+          'No. PDF merging executes privately inside your web browser memory via WebAssembly.',
       },
     ],
     relatedLinks: RELATED_DEFAULTS,
@@ -596,7 +807,7 @@ export const TOOL_SEO_PROFILES: Record<string, ToolSeoProfile> = {
     route: '/pdf/pdf-to-jpg',
     canonicalUrl: `${SITE_BASE_URL}/pdf/pdf-to-jpg`,
     breadcrumbParent: { name: 'PDF Tools', href: '/pdf' },
-    seoTitle: 'PDF to JPG & PNG Converter — Extract PDF Pages as Images',
+    seoTitle: 'PDF to JPG Converter Free (300 DPI) – No Watermark, No Sign-Up',
     metaDescription:
       'Convert every page of a PDF into high-resolution JPG or PNG images online free in your browser.',
     h1: 'PDF to JPG / PNG Converter — Export High-DPI Images',
@@ -627,6 +838,26 @@ export const TOOL_SEO_PROFILES: Record<string, ToolSeoProfile> = {
       {
         question: 'Can I choose PNG instead of JPG?',
         answer: 'Yes, you can select JPEG or lossless PNG format before running conversion.',
+      },
+      {
+        question: 'How sharp is the resolution when converting PDF pages to JPG?',
+        answer:
+          'You can select high-DPI output (up to 300 DPI) so mark sheet text, QR codes, and charts remain clear when shared or printed.',
+      },
+      {
+        question: 'Can I convert a multi-page PDF into separate JPG files at once?',
+        answer:
+          'Yes. Every page renders into its own high-resolution image, downloadable individually or bundled inside a single ZIP file.',
+      },
+      {
+        question: 'Does PDF to JPG work on mobile without an app?',
+        answer:
+          'Yes. All page rendering runs inside Chrome, Safari, or Edge right in your browser without uploads or installations.',
+      },
+      {
+        question: 'Can I compress the extracted JPG under 100KB afterwards?',
+        answer:
+          'Yes! Use our Image Size Reducer or Gov Exam Resizer right after exporting to shrink any extracted page to 20KB, 50KB, or 100KB.',
       },
     ],
     relatedLinks: RELATED_DEFAULTS,
@@ -706,6 +937,234 @@ export const TOOL_SEO_PROFILES: Record<string, ToolSeoProfile> = {
       {
         question: 'Do the dotted alignment lines show up in exported output?',
         answer: 'No, snap alignment guides are temporary visual helpers visible only while dragging.',
+      },
+    ],
+    relatedLinks: RELATED_DEFAULTS,
+  },
+
+  'resize-photo-signature-for-ssc-cgl': {
+    id: 'resize-photo-signature-for-ssc-cgl',
+    route: '/resize-photo-signature-for-ssc-cgl',
+    canonicalUrl: `${SITE_BASE_URL}/resize-photo-signature-for-ssc-cgl`,
+    breadcrumbParent: { name: 'Gov Exam Image Resizer', href: '/resize-image-for-gov-exam' },
+    seoTitle: 'Resize Photo & Signature for SSC CGL, CHSL, MTS (20KB–50KB) Free',
+    metaDescription:
+      'Resize passport photo (3.5 cm x 4.5 cm, 20KB–50KB baseline JPG) and signature (4.0 cm x 2.0 cm, 10KB–20KB) for SSC CGL, CHSL, MTS, GD, and OTR privately in-browser.',
+    h1: 'Resize Photo & Signature for SSC CGL, CHSL & MTS Forms',
+    subtitle:
+      'Pre-tuned to SSC official notice specs: 3.5 cm x 4.5 cm passport photo (20KB–50KB) and 4.0 cm x 2.0 cm signature (10KB–20KB) in standard baseline JPG — zero watermarks & zero server uploads.',
+    keywords: [
+      'resize photo and signature for ssc cgl',
+      'ssc cgl photo size 20kb to 50kb',
+      'ssc chsl signature size 10kb to 20kb',
+      'ssc otr photo resizer 3.5 x 4.5 cm',
+      'ssc mts gd image size reducer',
+    ],
+    alternateNames: [
+      'SSC CGL Photo Resizer 20KB–50KB',
+      'SSC Signature Compressor 10KB–20KB',
+      'SSC OTR Image Converter',
+    ],
+    overview:
+      'Staff Selection Commission (SSC OTR, CGL, CHSL, MTS, CPO, and GD Constable) portals strictly reject photographs outside 20KB–50KB (~3.5 cm width x 4.5 cm height) or blurred signatures outside 10KB–20KB (~4.0 cm x 2.0 cm) in baseline JPEG format. Gyanvatsala processes your photos completely locally in browser RAM so sensitive candidate files stay private and never carry watermarks.',
+    highlights: [
+      'Official SSC CGL / CHSL dimensions & weights: 20KB–50KB Photo & 10KB–20KB Signature',
+      'Exports baseline JPG compatible with SSC OTR (`ssc.gov.in`) without rejection',
+      'Instant PNG/WebP screenshot conversion to clean white-background JPG',
+      'Zero sign-up, zero watermarks, and 100% browser-local privacy',
+    ],
+    howToTitle: 'How to Prepare SSC CGL Photo & Signature in 3 Steps',
+    howToSteps: [
+      {
+        name: 'Select SSC Photo or White-Paper Signature',
+        text: 'Upload your straight-facing photo or black-ink signature image from mobile or desktop.',
+      },
+      {
+        name: 'Pick SSC Target Size (20KB–50KB or 10KB–20KB)',
+        text: 'Click 50 KB or type 40 KB for your SSC photograph, or choose 10 KB–20 KB for your signature.',
+      },
+      {
+        name: 'Download SSC-Ready Baseline JPG',
+        text: 'Click Compress & Reduce Now and upload directly to ssc.gov.in OTR or application forms.',
+      },
+    ],
+    faqs: [
+      {
+        question: 'What is the official SSC CGL / CHSL photo size and dimensions?',
+        answer:
+          'SSC forms require a recent color photograph in JPG/JPEG format sized between 20KB and 50KB, with standard 3.5 cm (width) x 4.5 cm (height) proportions, plain light background, and clearly visible ears and eyes.',
+      },
+      {
+        question: 'What is the exact SSC signature size limit?',
+        answer:
+          'SSC requires a clear horizontal signature (black or dark blue ink on plain white paper) measuring roughly 4.0 cm x 2.0 cm in JPG/JPEG format strictly between 10KB and 20KB.',
+      },
+      {
+        question: 'Why does ssc.gov.in reject my compressed photo even under 50KB?',
+        answer:
+          'Common reasons are PNG/WebP extension instead of .jpg, excessive dimension shrinkage making facial features blurry, or very low (<20KB) file size. Set target size around 35KB–45KB and keep output format set to JPEG.',
+      },
+      {
+        question: 'Should spectacles or caps be worn in the SSC CGL photo?',
+        answer:
+          'No. SSC official guidelines instruct applicants to avoid caps, dark glasses, and spectacles (even clear-lens glasses can cause glare rejection).',
+      },
+      {
+        question: 'Are my SSC candidate photos stored on your servers?',
+        answer:
+          'Never. Processing happens purely inside your local browser memory via HTML5 Canvas with zero external file uploads.',
+      },
+    ],
+    relatedLinks: RELATED_DEFAULTS,
+  },
+
+  'compress-pdf-under-200kb-for-upsc': {
+    id: 'compress-pdf-under-200kb-for-upsc',
+    route: '/compress-pdf-under-200kb-for-upsc',
+    canonicalUrl: `${SITE_BASE_URL}/compress-pdf-under-200kb-for-upsc`,
+    breadcrumbParent: { name: 'Compress PDF Tools', href: '/pdf/compress-pdf' },
+    seoTitle: 'Compress PDF Under 200KB for UPSC DAF, CSE & OTR Online Free',
+    metaDescription:
+      'Compress 10th matriculation, degree, caste/EWS certificates & ID proof PDFs strictly under 200KB for UPSC CSE Prelims, Mains DAF, NDA & CDS portals cleanly in-browser.',
+    h1: 'Compress PDF Under 200KB for UPSC OTR, Prelims & DAF',
+    subtitle:
+      'Keep UPSC age-proof (10th mark sheet), degree & category certificates under 200KB–300KB with readable seals and zero watermarks — 100% locally in your browser.',
+    keywords: [
+      'compress pdf under 200kb for upsc',
+      'upsc daf pdf compressor 200kb',
+      'upsc otr document pdf size reducer',
+      'compress upsc certificate pdf readable',
+      'upsc cse nda cds pdf compressor free',
+    ],
+    alternateNames: [
+      'UPSC DAF PDF Compressor <200KB',
+      'UPSC OTR Certificate PDF Reducer',
+      'Compress PDF Under 200KB India',
+    ],
+    overview:
+      'UPSC OTR (One Time Registration), CSE Mains DAF-I/II, NDA, CDS, and ESE portals enforce strict PDF upload thresholds (typically between 20KB and 300KB per certificate, making <200KB the ideal safe target) and forbid password-locked or unreadable scans. Gyanvatsala shrinks heavy scanned certificates directly in browser WebAssembly while retaining crisp serial numbers and official stamps.',
+    highlights: [
+      'Extreme PDF compression profile calibrated to land safely under UPSC 200KB–300KB caps',
+      'Preserves legible matriculation dates, degree seals, and certificate numbers',
+      '100% private in-browser execution — sensitive Aadhaar, PAN & UPSC DAF docs never leave your PC',
+      'Zero watermarks and zero sign-up walls',
+    ],
+    howToTitle: 'How to Compress UPSC Certificate PDFs Under 200KB',
+    howToSteps: [
+      {
+        name: 'Add Your Scanned UPSC Certificate PDF',
+        text: 'Drop your 10th certificate, graduation degree, caste/EWS certificate, or photo ID PDF.',
+      },
+      {
+        name: 'Run Extreme Compression Profile',
+        text: 'Pre-selected Extreme Compression compacts embedded image streams while preserving readable typography.',
+      },
+      {
+        name: 'Verify Preview & Download PDF',
+        text: 'Inspect final byte size and readability cleanly before uploading to upsconline.nic.in.',
+      },
+    ],
+    faqs: [
+      {
+        question: 'What is the maximum PDF file size allowed on UPSC OTR and DAF portals?',
+        answer:
+          'Depending on the specific UPSC examination portal (CSE Prelims ID, Mains DAF-I/II certificates, CDS/NDA), supporting PDFs generally must be between 20KB and 300KB (with <200KB ensuring smooth upload without validation timeout).',
+      },
+      {
+        question: 'Why does upsconline.nic.in reject my compressed PDF?',
+        answer:
+          'Ensure the file has zero password protection (use Unlock PDF first if needed), stays cleanly within 20KB–300KB, and avoid scanning at blurry resolutions below 100 DPI.',
+      },
+      {
+        question: 'Will my 10th matriculation DOB and roll number stay readable under 200KB?',
+        answer:
+          'Yes. Compacting redundant PDF metadata streams and tuning image compression keeps dates, signatures, and registrar stamps clearly legible.',
+      },
+      {
+        question: 'What if a multi-page UPSC DAF certificate stays larger than 200KB?',
+        answer:
+          'Remove unneeded cover sheets using Split PDF first, or extract pages as grayscale images before recombining via JPG to PDF.',
+      },
+      {
+        question: 'Is uploading confidential UPSC DAF documents here safe?',
+        answer:
+          'Yes. Gyanvatsala processes the PDF locally inside your browser sandbox with zero external cloud transmission.',
+      },
+    ],
+    relatedLinks: RELATED_DEFAULTS,
+  },
+
+  'neet-passport-photo-maker-with-name-and-date': {
+    id: 'neet-passport-photo-maker-with-name-and-date',
+    route: '/neet-passport-photo-maker-with-name-and-date',
+    canonicalUrl: `${SITE_BASE_URL}/neet-passport-photo-maker-with-name-and-date`,
+    breadcrumbParent: { name: 'Gov Exam Image Resizer', href: '/resize-image-for-gov-exam' },
+    seoTitle: 'NEET UG Passport Photo Maker with Name & Date (10KB–200KB JPG) Free',
+    metaDescription:
+      'Add Candidate Name & Date of Photograph on a white bottom strip and compress NEET UG / NTA passport photos strictly between 10KB and 200KB in JPG format — free & private.',
+    h1: 'NEET Passport Photo Maker with Name & Date',
+    subtitle:
+      'Stamp your Name & Date of Photograph (DOP) on a clean white strip and resize to 10KB–200KB baseline JPG for NTA NEET UG & JEE portals — 100% locally in your browser.',
+    keywords: [
+      'neet passport photo maker with name and date',
+      'add name and date on photo for neet',
+      'neet ug photo size 10kb to 200kb jpg',
+      'nta neet passport photo strip generator',
+      'exam photo date stamper free online',
+    ],
+    alternateNames: [
+      'NEET Photo with Name & Date Generator',
+      'NTA NEET UG Photo Resizer 10KB–200KB',
+      'Add Date on Passport Photo Free',
+    ],
+    overview:
+      'NTA NEET UG application guidelines recommend a clear white-background color photograph (80% visible face, ears visible, no mask or goggles) carrying a clean white bottom caption strip with Candidate Name and Date of Photograph (DOP), saved strictly in JPG format between 10KB and 200KB for passport size (or 10KB–200KB for 4"x6" postcard upload). Gyanvatsala stamps your Name and DOP bar cleanly and compresses to exact KB limits right inside your browser.',
+    highlights: [
+      'Instant bottom white slate strip stamping Candidate Name & DOP date cleanly',
+      'Precision KB targetting calibrated for NTA NEET UG passport (10KB–200KB JPG) limits',
+      'Automatically outputs standard baseline JPEG compatible with exams.nta.ac.in',
+      'Zero watermarks, zero sign-up, and 100% in-browser privacy for student photos',
+    ],
+    howToTitle: 'How to Add Name & Date on NEET Passport Photo',
+    howToSteps: [
+      {
+        name: 'Enter Candidate Name & Photo Date (DOP)',
+        text: 'Type your full name (uppercase) and Date of Photograph cleanly inside the Name & Date Strip box above.',
+      },
+      {
+        name: 'Upload Your White-Background Portrait',
+        text: 'Select or drag your passport photo (or 4x6 postcard photo) in JPG, PNG, or WebP format.',
+      },
+      {
+        name: 'Pick Target KB (10KB–200KB) & Download JPG',
+        text: 'Keep 100 KB (well inside NTA 10KB–200KB range) or set custom KB and click Compress & Reduce Now.',
+      },
+    ],
+    faqs: [
+      {
+        question: 'What are the official NEET UG passport photo requirements?',
+        answer:
+          'NTA requires a recent color passport photograph (taken against a white background showing ~80% face with both ears visible) in JPG/JPEG format sized between 10KB and 200KB, typically featuring a clear white bottom slate with Candidate Name and Date of taking the photograph.',
+      },
+      {
+        question: 'Does the postcard size (4" x 6") photo for NEET also use 10KB–200KB?',
+        answer:
+          'Yes! NTA normally specifies 10KB–200KB in JPG/JPEG for both passport (3.5 cm x 4.5 cm) and postcard (4 inch x 6 inch) photographs, with white background and name/date clarity.',
+      },
+      {
+        question: 'Can I still use a photo without Name & Date if my current NEET notice makes it optional?',
+        answer:
+          'Yes—simply uncheck "Enable Strip" or leave Name/Date fields blank above to resize cleanly between 10KB and 200KB JPG without adding text.',
+      },
+      {
+        question: 'What date format should I write under DOP on exam photos?',
+        answer:
+          'Use clear DD-MM-YYYY formatting (matching your application submission window) in dark bold text on a plain white strip.',
+      },
+      {
+        question: 'Are NEET candidate photos stored online after generation?',
+        answer:
+          'No. Canvas caption stamping and JPEG compression run exclusively in your local browser RAM with zero server uploads.',
       },
     ],
     relatedLinks: RELATED_DEFAULTS,
@@ -994,4 +1453,37 @@ export function getToolSeoProfile(id: string): ToolSeoProfile {
     return TOOL_SEO_PROFILES['image-size-reducer'];
   }
   return TOOL_SEO_PROFILES[id] || TOOL_SEO_PROFILES['pdf-editor'];
+}
+
+export function buildToolPageMetadata(profileId: string): Metadata {
+  const seo = getToolSeoProfile(profileId);
+  return {
+    title: seo.seoTitle,
+    description: seo.metaDescription,
+    keywords: seo.keywords,
+    authors: [{ name: 'Divyanshu Pratap Singh', url: 'https://github.com/divyanshu5357' }],
+    alternates: {
+      canonical: seo.canonicalUrl,
+    },
+    openGraph: {
+      title: `${seo.seoTitle} | Gyanvatsala`,
+      description: seo.metaDescription,
+      url: seo.canonicalUrl,
+      siteName: 'Gyanvatsala',
+      images: [
+        {
+          url: 'https://www.gyanvatsala.in/opengraph-image',
+          width: 1200,
+          height: 630,
+          alt: `${seo.h1} — Gyanvatsala`,
+        },
+      ],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: `${seo.seoTitle} | Gyanvatsala`,
+      description: seo.metaDescription,
+      images: ['https://www.gyanvatsala.in/twitter-image'],
+    },
+  };
 }

@@ -3,7 +3,7 @@ import type { Metadata } from 'next';
 import { notFound, permanentRedirect } from 'next/navigation';
 import { ALL_PDF_TOOLS, getToolById } from '@/lib/toolRegistry';
 import { PdfToolId } from '@/types/document';
-import { getToolSeoProfile, resolveCanonicalToolSlug } from '@/lib/seoData';
+import { buildToolPageMetadata, resolveCanonicalToolSlug } from '@/lib/seoData';
 import { ToolSeoSection } from '@/components/seo/ToolSeoSection';
 import ToolClientView from './ToolClientView';
 
@@ -28,36 +28,7 @@ export async function generateMetadata({
     };
   }
 
-  const seo = getToolSeoProfile(toolDef.id);
-
-  return {
-    title: seo.seoTitle,
-    description: seo.metaDescription,
-    keywords: seo.keywords,
-    alternates: {
-      canonical: seo.canonicalUrl,
-    },
-    openGraph: {
-      title: `${seo.seoTitle} | Gyanvatsala`,
-      description: seo.metaDescription,
-      url: seo.canonicalUrl,
-      siteName: 'Gyanvatsala',
-      images: [
-        {
-          url: 'https://www.gyanvatsala.in/opengraph-image',
-          width: 1200,
-          height: 630,
-          alt: `${seo.h1} — Gyanvatsala`,
-        },
-      ],
-    },
-    twitter: {
-      card: 'summary_large_image',
-      title: `${seo.seoTitle} | Gyanvatsala`,
-      description: seo.metaDescription,
-      images: ['https://www.gyanvatsala.in/twitter-image'],
-    },
-  };
+  return buildToolPageMetadata(toolDef.id);
 }
 
 const STANDALONE_REDIRECTS: Record<string, string> = {

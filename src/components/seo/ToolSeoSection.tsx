@@ -1,6 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
-import { CheckCircle2, ChevronRight, ShieldCheck, Sparkles, HelpCircle } from 'lucide-react';
+import { CheckCircle2, ChevronDown, ChevronRight, ShieldCheck, Sparkles, HelpCircle } from 'lucide-react';
 import { getToolSeoProfile, SITE_BASE_URL } from '@/lib/seoData';
 
 interface ToolSeoSectionProps {
@@ -45,10 +45,15 @@ export function ToolSeoSection({ profileId }: ToolSeoSectionProps) {
         url: profile.canonicalUrl,
         description: profile.metaDescription,
         featureList: profile.highlights,
+        author: {
+          '@type': 'Person',
+          name: 'Divyanshu Pratap Singh',
+          url: 'https://github.com/divyanshu5357',
+        },
         offers: {
           '@type': 'Offer',
           price: '0',
-          priceCurrency: 'USD',
+          priceCurrency: 'INR',
         },
         provider: {
           '@id': `${SITE_BASE_URL}/#organization`,
@@ -86,7 +91,7 @@ export function ToolSeoSection({ profileId }: ToolSeoSectionProps) {
     >
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
       />
 
       <div className="max-w-5xl mx-auto flex flex-col gap-12">
@@ -158,7 +163,7 @@ export function ToolSeoSection({ profileId }: ToolSeoSectionProps) {
           </ol>
         </div>
 
-        {/* Frequently Asked Questions */}
+        {/* Frequently Asked Questions (Interactive SSR Accordion) */}
         <div className="space-y-5">
           <div className="flex items-center gap-2">
             <HelpCircle className="w-5 h-5 text-[#2563EB] dark:text-[#60A5FA]" />
@@ -166,27 +171,29 @@ export function ToolSeoSection({ profileId }: ToolSeoSectionProps) {
               Frequently Asked Questions
             </h3>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {profile.faqs.map((faq) => (
-              <article
+          <div className="space-y-3">
+            {profile.faqs.map((faq, idx) => (
+              <details
                 key={faq.question}
-                className="p-5 rounded-2xl bg-[#F8FAFC] dark:bg-[#111827] border border-[#E2E8F0] dark:border-[#1E293B] space-y-2"
+                open={idx === 0}
+                className="group rounded-2xl bg-[#F8FAFC] dark:bg-[#111827] border border-[#E2E8F0] dark:border-[#1E293B] overflow-hidden"
               >
-                <h4 className="text-sm font-bold text-[#0F172A] dark:text-[#F8FAFC]">
-                  {faq.question}
-                </h4>
-                <p className="text-xs sm:text-sm text-[#475569] dark:text-[#94A3B8] leading-relaxed">
-                  {faq.answer}
-                </p>
-              </article>
+                <summary className="list-none cursor-pointer p-5 flex items-center justify-between gap-4 text-sm font-bold text-[#0F172A] dark:text-[#F8FAFC] hover:bg-slate-100/60 dark:hover:bg-slate-800/40 transition">
+                  <span>{faq.question}</span>
+                  <ChevronDown className="w-4 h-4 text-[#475569] dark:text-[#94A3B8] shrink-0 transition-transform duration-200 group-open:rotate-180" />
+                </summary>
+                <div className="px-5 pb-5 pt-1 text-xs sm:text-sm text-[#475569] dark:text-[#94A3B8] leading-relaxed border-t border-[#E2E8F0]/70 dark:border-[#1E293B]">
+                  <p className="pt-2">{faq.answer}</p>
+                </div>
+              </details>
             ))}
           </div>
         </div>
 
-        {/* Popular Related Tools Internal Link Cluster */}
+        {/* More Free Tools Internal Link Cluster */}
         <div className="space-y-4 pt-4 border-t border-[#E2E8F0] dark:border-[#1E293B]">
           <h3 className="text-base font-extrabold text-[#0F172A] dark:text-[#F8FAFC]">
-            Popular Gyanvatsala PDF &amp; Image Tools
+            More Free Tools on Gyanvatsala.in
           </h3>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
             {profile.relatedLinks.map((item) => (

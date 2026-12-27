@@ -1,22 +1,25 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'About Gyanvatsala — Private Digital Document Workspace',
+  title: 'About Gyanvatsala — Built by Divyanshu Pratap Singh',
   description:
-    'Learn about Gyanvatsala, our mission for private in-browser document processing, and how we deliver Acrobat-grade PDF tools and scanner effects with Zero Uploads.',
+    'Learn about Gyanvatsala.in, created by Divyanshu Pratap Singh to provide fast, watermark-free PDF compression under 100KB, exam photo resizing (20KB–50KB), and private in-browser PDF tools.',
   keywords: [
     'about Gyanvatsala',
-    'document workspace mission',
+    'Divyanshu Pratap Singh',
+    'gyanvatsala.in developer',
     'zero uploads file processing',
     'private document editor',
+    'SSC UPSC photo resize tool India',
   ],
+  authors: [{ name: 'Divyanshu Pratap Singh', url: 'https://github.com/divyanshu5357' }],
   alternates: {
     canonical: 'https://www.gyanvatsala.in/about',
   },
   openGraph: {
-    title: 'About Gyanvatsala — Private Digital Document Workspace',
+    title: 'About Gyanvatsala — Built by Divyanshu Pratap Singh',
     description:
-      'Gyanvatsala is an online document processing suite operated by Divyanshu Pratap Singh, engineered for 100% privacy with in-browser client-side WebAssembly.',
+      'Gyanvatsala.in is created and maintained by Divyanshu Pratap Singh (github.com/divyanshu5357) for private, watermark-free PDF and exam-image workflows.',
     url: 'https://www.gyanvatsala.in/about',
     siteName: 'Gyanvatsala',
   },

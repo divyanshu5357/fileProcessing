@@ -122,6 +122,7 @@ export interface PdfToWordSettings {
   format: 'docx';
   extractImages: boolean;
   ocrFallback: boolean;
+  ocrMode?: 'auto' | 'hindi-ocr' | 'fast-text';
 }
 
 export interface PdfToPptSettings {

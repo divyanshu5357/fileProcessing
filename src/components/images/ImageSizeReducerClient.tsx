@@ -21,7 +21,7 @@ import { PrivacyBanner } from '@/components/PrivacyBanner';
 import { KeyboardShortcutsModal } from '@/components/KeyboardShortcutsModal';
 import { GuestQuotaBanner } from '@/components/common/GuestQuotaBanner';
 import { useGuestProductQuota } from '@/hooks/useGuestProductQuota';
-import { compressImage } from '@/lib/imageProcessing';
+import { applyNameDateSlate, compressImage } from '@/lib/imageProcessing';
 import { requestDownloadAllowance, DownloadAllowanceResult } from '@/lib/downloadQuotaClient';
 import { DownloadLimitModal } from '@/components/common/DownloadLimitModal';
 import { calculateSavings, createZip, downloadBlob, formatBytes } from '@/lib/utils';
@@ -47,21 +47,42 @@ interface ReducedImageEntry {
   error: string | null;
 }
 
-export function ImageSizeReducerClient({ children }: { children?: React.ReactNode }) {
+interface ImageSizeReducerClientProps {
+  children?: React.ReactNode;
+  heroBadge?: string;
+  heroTitle?: string;
+  heroSubtitle?: string;
+  defaultTargetKb?: number;
+  defaultMaxDimension?: number;
+  enableNameDateStamp?: boolean;
+}
+
+export function ImageSizeReducerClient({
+  children,
+  heroBadge,
+  heroTitle,
+  heroSubtitle,
+  defaultTargetKb = 100,
+  defaultMaxDimension = 1920,
+  enableNameDateStamp = false,
+}: ImageSizeReducerClientProps) {
   const router = useRouter();
   const fileInputRef = useRef<HTMLInputElement>(null);
   const quota = useGuestProductQuota('compress-image');
 
   const [entries, setEntries] = useState<ReducedImageEntry[]>([]);
+  const [includeStamp, setIncludeStamp] = useState(true);
+  const [candidateName, setCandidateName] = useState('');
+  const [photoDate, setPhotoDate] = useState('');
   const [settings, setSettings] = useState<ImageCompressControlState>(() =>
     normalizeImageCompressSettings({
       compressionMode: 'target_size',
-      desiredSizeValue: 100,
+      desiredSizeValue: defaultTargetKb,
       desiredSizeUnit: 'KB',
       percentage: 80,
       quality: 80,
-      targetSizeKb: 100,
-      maxDimension: 1920,
+      targetSizeKb: defaultTargetKb,
+      maxDimension: defaultMaxDimension,
       format: 'image/jpeg',
     })
   );
@@ -143,7 +164,11 @@ export function ImageSizeReducerClient({ children }: { children?: React.ReactNod
     const updated: ReducedImageEntry[] = [];
     for (const item of entries) {
       try {
-        const res = await compressImage(item.file, settings);
+        const preparedFile =
+          enableNameDateStamp && includeStamp && (candidateName.trim() || photoDate.trim())
+            ? await applyNameDateSlate(item.file, candidateName, photoDate)
+            : item.file;
+        const res = await compressImage(preparedFile, settings);
         if (item.reducedUrl) URL.revokeObjectURL(item.reducedUrl);
 
         const chosenType =
@@ -228,21 +253,79 @@ export function ImageSizeReducerClient({ children }: { children?: React.ReactNod
           <div className="text-center max-w-3xl mx-auto space-y-3">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 text-emerald-700 dark:text-emerald-300 text-xs font-bold shadow-xs">
               <ShieldCheck className="w-3.5 h-3.5" />
-              <span>100% Client-Side Image Compressor • Zero Uploads</span>
+              <span>{heroBadge || '100% Client-Side Image Compressor • Zero Uploads'}</span>
             </div>
             <h1 className="text-3xl sm:text-5xl font-black tracking-tight text-[#0F172A] dark:text-[#F8FAFC]">
-              Image Size Reducer — Compress Photos to Exact KB &amp; MB
+              {heroTitle || 'Image Size Reducer — Compress Photos to Exact KB & MB'}
             </h1>
             <p className="text-sm sm:text-base text-[#334155] dark:text-[#CBD5E1] leading-relaxed">
-              Reduce JPG, JPEG, PNG, and WebP image size to 20KB, 50KB, 100KB, or custom KB limits for forms, passports, emails, and websites. Need to merge photos into a PDF instead? Try{' '}
+              {heroSubtitle ||
+                'Reduce JPG, JPEG, PNG, and WebP image size to 20KB, 50KB, 100KB, or custom KB limits for forms, passports, emails, and websites.'}{' '}
+              Need to merge photos into a PDF instead? Try{' '}
               <Link href="/pdf/jpg-to-pdf" className="text-[#2563EB] dark:text-[#60A5FA] font-semibold hover:underline">
                 Image to PDF
-              </Link>.
+              </Link>
+              .
             </p>
           </div>
 
           {/* Controls Card */}
-          <div className="p-6 rounded-2xl bg-white dark:bg-[#111827] border border-[#CBD5E1] dark:border-[#334155] shadow-xs">
+          <div className="p-6 rounded-2xl bg-white dark:bg-[#111827] border border-[#CBD5E1] dark:border-[#334155] shadow-xs space-y-5">
+            {enableNameDateStamp && (
+              <div className="p-4 rounded-xl bg-[#F8FAFC] dark:bg-[#0F172A] border border-[#E2E8F0] dark:border-[#1E293B] space-y-3">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <p className="text-xs font-bold text-[#0F172A] dark:text-[#F8FAFC]">
+                      Candidate Name &amp; Date of Photograph Strip (NEET UG / Exam Strip)
+                    </p>
+                    <p className="text-[11px] text-[#475569] dark:text-[#94A3B8]">
+                      Automatically appends a clean white bottom caption bar with bold uppercase text before KB compression.
+                    </p>
+                  </div>
+                  <label className="inline-flex items-center gap-2 text-xs font-semibold cursor-pointer">
+                    <input
+                      type="checkbox"
+                      checked={includeStamp}
+                      onChange={(e) => setIncludeStamp(e.target.checked)}
+                      className="rounded border-slate-300 text-[#2563EB] focus:ring-[#2563EB]"
+                    />
+                    <span>Enable Strip</span>
+                  </label>
+                </div>
+
+                {includeStamp && (
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                      <label htmlFor="candidate-name-input" className="block text-[11px] font-semibold text-[#334155] dark:text-[#CBD5E1] mb-1">
+                        Candidate Name
+                      </label>
+                      <input
+                        id="candidate-name-input"
+                        type="text"
+                        value={candidateName}
+                        onChange={(e) => setCandidateName(e.target.value)}
+                        placeholder="e.g. ADITYA VERMA"
+                        className="w-full px-3 py-2 rounded-lg border border-[#CBD5E1] dark:border-[#334155] bg-white dark:bg-[#111827] text-xs font-semibold uppercase"
+                      />
+                    </div>
+                    <div>
+                      <label htmlFor="photo-date-input" className="block text-[11px] font-semibold text-[#334155] dark:text-[#CBD5E1] mb-1">
+                        Date of Photograph (DOP)
+                      </label>
+                      <input
+                        id="photo-date-input"
+                        type="text"
+                        value={photoDate}
+                        onChange={(e) => setPhotoDate(e.target.value)}
+                        placeholder="e.g. 27-12-2026"
+                        className="w-full px-3 py-2 rounded-lg border border-[#CBD5E1] dark:border-[#334155] bg-white dark:bg-[#111827] text-xs font-semibold uppercase"
+                      />
+                    </div>
+                  </div>
+                )}
+              </div>
+            )}
+
             <ImageCompressControls settings={settings} onChange={setSettings} />
           </div>
 

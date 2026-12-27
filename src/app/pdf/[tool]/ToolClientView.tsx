@@ -11,9 +11,11 @@ import { KeyboardShortcutsModal } from '@/components/KeyboardShortcutsModal';
 
 export default function ToolClientView({
   toolId,
+  seoProfileId,
   children,
 }: {
   toolId: PdfToolId;
+  seoProfileId?: string;
   children?: React.ReactNode;
 }) {
   const router = useRouter();
@@ -47,6 +49,7 @@ export default function ToolClientView({
       <main className="flex-1 flex flex-col">
         <DedicatedToolWorkspace
           toolId={toolId}
+          seoProfileId={seoProfileId}
           onBack={() => router.push('/pdf')}
           onSelectOtherTool={(newId) => router.push(`/pdf/${newId}`)}
         />

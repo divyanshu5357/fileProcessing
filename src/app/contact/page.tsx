@@ -96,10 +96,18 @@ export default function ContactPage() {
                       <User className="w-4 h-4" />
                     </div>
                     <div>
-                      <p className="font-semibold text-[#727783] dark:text-[#9DA3AE]">Service Operator</p>
+                      <p className="font-semibold text-[#727783] dark:text-[#9DA3AE]">Creator &amp; Service Operator</p>
                       <p className="font-bold text-[#20232B] dark:text-[#F8FAFC]">
-                        DIVYANSHU PRATAP SINGH
+                        Divyanshu Pratap Singh
                       </p>
+                      <a
+                        href="https://github.com/divyanshu5357"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-[11px] font-semibold text-[#536BCE] dark:text-[#93A5F5] hover:underline"
+                      >
+                        github.com/divyanshu5357
+                      </a>
                       <p className="text-[11px] text-[#727783]">India</p>
                     </div>
                   </div>

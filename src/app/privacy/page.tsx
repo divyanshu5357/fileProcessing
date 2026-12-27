@@ -403,8 +403,9 @@ export default function PrivacyPolicyPage() {
                 If you have questions, feedback, grievance inquiries, or requests regarding this Privacy Policy or your personal information, please contact:
               </p>
               <div className="p-5 rounded-2xl bg-[#F7F8FA] dark:bg-[#141824] border border-[#E9EBF0] dark:border-[#242B3E] text-xs font-mono space-y-1 mb-4">
-                <p className="font-bold text-[#20232B] dark:text-[#F8FAFC]">Gyanvatsala Privacy & Grievance Desk</p>
-                <p className="text-[#727783]">Attn: DIVYANSHU PRATAP SINGH (Service Operator)</p>
+                <p className="font-bold text-[#20232B] dark:text-[#F8FAFC]">Gyanvatsala Privacy &amp; Grievance Desk</p>
+                <p className="text-[#727783]">Attn: Divyanshu Pratap Singh (Creator &amp; Service Operator)</p>
+                <p>GitHub: <a href="https://github.com/divyanshu5357" target="_blank" rel="noopener noreferrer" className="text-[#536BCE] underline">https://github.com/divyanshu5357</a></p>
                 <p>Email: <a href="mailto:fileprocess@gyanvatsala.in" className="text-[#536BCE] underline">fileprocess@gyanvatsala.in</a></p>
                 <p>Website: <a href="https://www.gyanvatsala.in/" className="text-[#536BCE] underline">https://www.gyanvatsala.in/</a></p>
               </div>

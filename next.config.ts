@@ -64,6 +64,7 @@ export default function (phase: string): NextConfig {
         { source: '/scan-pdf', destination: '/scan-studio', permanent: true },
         { source: '/look-scanned', destination: '/scan-studio', permanent: true },
         { source: '/tools/image-reducer', destination: '/tools/image-size-reducer', permanent: true },
+        { source: '/privacy-policy', destination: '/privacy', permanent: true },
       ];
     },
     experimental: {

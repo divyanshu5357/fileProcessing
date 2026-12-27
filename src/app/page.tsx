@@ -89,7 +89,7 @@ export default function GyanvatsalaHomepage() {
                 href="#tool-directory"
                 className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#3B50B2] dark:text-[#93A5F5] hover:underline px-4 py-3.5 transition"
               >
-                <span>Browse All 34 PDF &amp; KB Tools</span>
+                <span>Browse All 39 PDF &amp; KB Tools</span>
                 <span>→</span>
               </a>
             </div>

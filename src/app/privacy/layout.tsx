@@ -8,7 +8,9 @@ export const metadata: Metadata = {
     'Gyanvatsala privacy policy',
     'private PDF processing',
     'zero uploads policy',
+    'Divyanshu Pratap Singh',
   ],
+  authors: [{ name: 'Divyanshu Pratap Singh', url: 'https://github.com/divyanshu5357' }],
   alternates: {
     canonical: 'https://www.gyanvatsala.in/privacy',
   },

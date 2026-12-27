@@ -6,9 +6,11 @@ export const metadata: Metadata = {
     'Get in touch with the Gyanvatsala team for product support, enterprise inquiries, privacy questions, or bug reports.',
   keywords: [
     'contact Gyanvatsala',
+    'Divyanshu Pratap Singh',
     'Gyanvatsala support',
     'document workspace help',
   ],
+  authors: [{ name: 'Divyanshu Pratap Singh', url: 'https://github.com/divyanshu5357' }],
   alternates: {
     canonical: 'https://www.gyanvatsala.in/contact',
   },

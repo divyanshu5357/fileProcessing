@@ -332,6 +332,66 @@ const DIRECTORY_TOOLS: DirectoryToolItem[] = [
     };
   }),
   {
+    id: 'compress-pdf-under-100kb',
+    name: 'Compress PDF Under 100KB',
+    anchorLabel: 'Compress PDF Under 100KB (SSC / UPSC / IBPS)',
+    microcopy: 'Shrink mark sheets, caste certificates & exam PDFs under 100KB with readable text.',
+    route: '/compress-pdf-under-100kb',
+    category: 'edit-sign',
+    iconName: 'Minimize2',
+    badge: 'SSC/UPSC',
+    searchTokens:
+      'compress pdf under 100kb ssc upsc ibps marksheet certificate college portal shrink kb'.toLowerCase(),
+  },
+  {
+    id: 'resize-image-for-gov-exam',
+    name: 'Gov Exam Photo & Signature Resizer',
+    anchorLabel: 'Resize Photo (20KB–50KB) & Signature (10KB–20KB)',
+    microcopy: 'Exact baseline JPG photo & signature sizing calibrated for SSC, UPSC, IBPS & NTA forms.',
+    route: '/resize-image-for-gov-exam',
+    category: 'image-kb',
+    iconName: 'Image',
+    badge: 'Exam KB',
+    searchTokens:
+      'resize photo and signature for government exam ssc upsc ibps neet jee 20kb 50kb 10kb signature passport jpg'.toLowerCase(),
+  },
+  {
+    id: 'resize-photo-signature-for-ssc-cgl',
+    name: 'SSC CGL Photo & Signature Resizer',
+    anchorLabel: 'Resize Photo (20–50KB) & Signature (10–20KB) for SSC CGL',
+    microcopy: 'Formatted for SSC OTR, CGL, CHSL & MTS (3.5×4.5cm photo & 4×2cm baseline JPG signature).',
+    route: '/resize-photo-signature-for-ssc-cgl',
+    category: 'image-kb',
+    iconName: 'Image',
+    badge: 'SSC OTR',
+    searchTokens:
+      'resize photo signature ssc cgl chsl mts gd otr 20kb 50kb 10kb 3.5x4.5cm baseline jpg'.toLowerCase(),
+  },
+  {
+    id: 'compress-pdf-under-200kb-for-upsc',
+    name: 'UPSC PDF Compressor (<200KB)',
+    anchorLabel: 'Compress PDF Under 200KB for UPSC DAF & OTR',
+    microcopy: 'Shrink 10th matriculation, degree & EWS/caste PDFs under 200KB cleanly with readable seals.',
+    route: '/compress-pdf-under-200kb-for-upsc',
+    category: 'edit-sign',
+    iconName: 'Minimize2',
+    badge: 'UPSC DAF',
+    searchTokens:
+      'compress pdf under 200kb upsc cse mains daf otr nda cds certificate matriculation'.toLowerCase(),
+  },
+  {
+    id: 'neet-passport-photo-maker-with-name-and-date',
+    name: 'NEET Photo Maker (Name & Date)',
+    anchorLabel: 'NEET UG Passport Photo Maker with Name & Date (10–200KB)',
+    microcopy: 'Stamp Candidate Name & Date of Photograph on a clean white strip and export 10–200KB JPG.',
+    route: '/neet-passport-photo-maker-with-name-and-date',
+    category: 'image-kb',
+    iconName: 'Image',
+    badge: 'NEET UG',
+    searchTokens:
+      'neet passport photo maker with name and date nta dop jpg 10kb 200kb postcard white strip'.toLowerCase(),
+  },
+  {
     id: 'passport-photo-studio',
     name: 'Passport Photo & EXIF Studio',
     anchorLabel: 'Create Passport Photos & Strip EXIF Data',
@@ -453,7 +513,7 @@ export function SearchableToolDirectory() {
               Every PDF Editor, Converter &amp; KB Image Tool in One Directory
             </h2>
             <p className="text-sm sm:text-base text-[#4E5360] dark:text-[#9DA3AE] mt-2 leading-relaxed">
-              Browse 34 private browser utilities organized by task—from reducing exam photos to 20KB–100KB and merging Aadhaar PDFs to converting Word files or simulating scanner optics.
+              Browse 39 private browser utilities organized by task—from SSC/UPSC/NEET exam photos and sub-100KB PDFs to merging Aadhaar documents, converting Word files, or simulating scanner optics.
             </p>
           </div>
 

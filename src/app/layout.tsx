@@ -18,8 +18,8 @@ export const metadata: Metadata = {
   description:
     'Edit PDFs without watermarks, convert JPG/PNG to PDF, compress PDFs, and reduce photo size to 20KB, 50KB, or 100KB—100% locally in your browser with zero server uploads.',
   keywords: GLOBAL_SEARCH_KEYWORDS,
-  authors: [{ name: 'Gyanvatsala', url: 'https://www.gyanvatsala.in' }],
-  creator: 'Gyanvatsala',
+  authors: [{ name: 'Divyanshu Pratap Singh', url: 'https://github.com/divyanshu5357' }],
+  creator: 'Divyanshu Pratap Singh',
   publisher: 'Gyanvatsala',
   category: 'technology',
   openGraph: {
@@ -107,6 +107,7 @@ export default function RootLayout({
         '@id': 'https://www.gyanvatsala.in/#organization',
         name: 'Gyanvatsala',
         url: 'https://www.gyanvatsala.in/',
+        sameAs: ['https://github.com/divyanshu5357'],
         logo: {
           '@type': 'ImageObject',
           url: 'https://www.gyanvatsala.in/icon.svg',
@@ -117,6 +118,8 @@ export default function RootLayout({
         founder: {
           '@type': 'Person',
           name: 'Divyanshu Pratap Singh',
+          url: 'https://github.com/divyanshu5357',
+          sameAs: ['https://github.com/divyanshu5357'],
         },
         contactPoint: {
           '@type': 'ContactPoint',

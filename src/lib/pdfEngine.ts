@@ -45,9 +45,20 @@ import * as XLSX from 'xlsx';
 // @ts-ignore
 import * as pako from 'pako';
 
-// Lightweight page range parser
+// Lightweight page range parser & Indic script / Hindi recovery utilities
 import { parsePageRangeString } from './pageRangeUtils';
 import { protectPdfWithPassword } from './pdfCrypto';
+import {
+  ProcessedTextItem,
+  analyzeIndicExtractionQuality,
+  createOcrWorkerSession,
+  joinPdfLineItems,
+  mergePdfLineRuns,
+  needsSpaceBetweenPdfItems,
+  normalizeDevanagariVisualOrder,
+  resolveDocxRunFont,
+  OcrWorkerSession,
+} from './indicTextExtractor';
 export { parsePageRangeString };
 
 // 1. JPG TO PDF
@@ -622,7 +633,7 @@ async function extractImagesFromPdfPage(
   return extractedImages;
 }
 
-// 3. PDF TO WORD (DOCX) - Complete Document Layout Reconstruction Engine with Header & Image Support
+// 3. PDF TO WORD (DOCX) - Complete Document Layout Reconstruction Engine with Hindi/Indic Repair & Image Support
 export async function pdfToDocx(
   pdfBlob: Blob,
   settings: PdfToWordSettings,
@@ -632,8 +643,9 @@ export async function pdfToDocx(
   const arrayBuffer = await pdfBlob.arrayBuffer();
   const pdf = await pdfjs.getDocument({
     data: new Uint8Array(arrayBuffer),
-    cMapUrl: 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/cmaps/',
+    cMapUrl: '/pdfjs/cmaps/',
     cMapPacked: true,
+    standardFontDataUrl: '/pdfjs/standard_fonts/',
   }).promise;
   const numPages = pdf.numPages;
 
@@ -642,7 +654,11 @@ export async function pdfToDocx(
   let hasText = false;
   let firstPageWidth = 595.32;
   let firstPageHeight = 841.92;
+  const ocrMode = settings?.ocrMode || 'auto';
+  const allowOcr = settings?.ocrFallback !== false && ocrMode !== 'fast-text';
+  let ocrSession: OcrWorkerSession | null = null;
 
+  try {
   for (let i = 1; i <= numPages; i++) {
     if (onProgress) {
       onProgress(Math.round((i / numPages) * 75), `Reconstructing layout and assets from page ${i} of ${numPages}...`);
@@ -662,26 +678,9 @@ export async function pdfToDocx(
     const textContent = await page.getTextContent();
     const rawItems = textContent.items as any[];
 
-    if (rawItems.length > 0) {
-      hasText = true;
-    }
-
     // 1. Parse individual text items with coordinates & font styles
-    interface ProcessedItem {
-      str: string;
-      left: number;
-      right: number;
-      top: number;
-      bottom: number;
-      width: number;
-      height: number;
-      fontSize: number;
-      fontFamily: string;
-      isBold: boolean;
-      isItalic: boolean;
-    }
-
-    const processedItems: ProcessedItem[] = [];
+    let processedItems: ProcessedTextItem[] = [];
+    const rawFontNames: string[] = [];
 
     for (const item of rawItems) {
       if (!item.str || !item.str.trim()) continue;
@@ -700,6 +699,7 @@ export async function pdfToDocx(
       // Extract font styles
       const style = textContent.styles?.[item.fontName];
       const rawFamily = (style?.fontFamily || item.fontName || '').toLowerCase();
+      if (rawFamily) rawFontNames.push(rawFamily);
       const isBold =
         rawFamily.includes('bold') ||
         rawFamily.includes('black') ||
@@ -724,7 +724,7 @@ export async function pdfToDocx(
       }
 
       processedItems.push({
-        str: item.str,
+        str: normalizeDevanagariVisualOrder(item.str),
         left,
         right,
         top,
@@ -736,15 +736,47 @@ export async function pdfToDocx(
         isBold,
         isItalic,
       });
+    }
 
-      const words = item.str.trim().split(/\s+/).filter(Boolean);
-      totalWordCount += words.length;
+    // 1b. Recover corrupted Hindi/Devanagari ToUnicode CMaps, legacy KrutiDev fonts, or scanned pages via client-side OCR
+    const indicCheck = analyzeIndicExtractionQuality(processedItems, rawFontNames);
+    const shouldRunOcr =
+      ocrMode === 'hindi-ocr' ||
+      (allowOcr && (processedItems.length === 0 || indicCheck.needsOcr));
+
+    let ocrSucceededOnPage = false;
+    if (shouldRunOcr) {
+      if (!ocrSession) {
+        const targetLangs = ['hin', 'eng'];
+        ocrSession = await createOcrWorkerSession(targetLangs, (msg) =>
+          onProgress?.(Math.min(72, Math.round((i / numPages) * 60)), msg)
+        );
+      }
+      if (ocrSession) {
+        const ocrItems = await ocrSession.recognizePage(page, (msg) =>
+          onProgress?.(Math.min(78, Math.round((i / numPages) * 70)), `Page ${i}/${numPages}: ${msg}`)
+        );
+        if (ocrItems && ocrItems.length > 0) {
+          processedItems = ocrItems;
+          ocrSucceededOnPage = true;
+        }
+      }
+    }
+
+    if (processedItems.length > 0) {
+      hasText = true;
+      for (const it of processedItems) {
+        totalWordCount += it.str.trim().split(/\s+/).filter(Boolean).length;
+      }
     }
 
     const firstTextTop = processedItems.length > 0 ? Math.min(...processedItems.map((it) => it.top)) : 9999;
 
     // 2. Extract embedded images & visual headers from the page
-    const extractedImages = await extractImagesFromPdfPage(page, viewport, pdfjs, firstTextTop);
+    const rawExtractedImages = await extractImagesFromPdfPage(page, viewport, pdfjs, firstTextTop);
+    const extractedImages = ocrSucceededOnPage
+      ? rawExtractedImages.filter((img) => img.width < pageWidth * 0.72 || img.height < pageHeight * 0.72)
+      : rawExtractedImages;
 
     // Handle scanned/pure image pages
     if (processedItems.length === 0) {
@@ -831,12 +863,12 @@ export async function pdfToDocx(
       bottom: number;
       left: number;
       right: number;
-      items: ProcessedItem[];
+      items: ProcessedTextItem[];
       fullText: string;
       avgFontSize: number;
       isBold: boolean;
-      leftCluster?: ProcessedItem[];
-      rightCluster?: ProcessedItem[];
+      leftCluster?: ProcessedTextItem[];
+      rightCluster?: ProcessedTextItem[];
       isSplitTwoColumn: boolean;
     }
 
@@ -874,10 +906,10 @@ export async function pdfToDocx(
 
     lines.sort((a, b) => a.top - b.top);
 
-    // Process each line: sort items left to right, check for two-column separation
+    // Process each line: sort items left to right, join gap-aware cleanly for Hindi/Devanagari, check for two-column separation
     for (const line of lines) {
       line.items.sort((a, b) => a.left - b.left);
-      line.fullText = line.items.map((it) => it.str).join(' ');
+      line.fullText = joinPdfLineItems(line.items);
       line.avgFontSize = line.items.reduce((sum, it) => sum + it.fontSize, 0) / line.items.length;
       line.isBold = line.items.some((it) => it.isBold);
 
@@ -944,7 +976,7 @@ export async function pdfToDocx(
       bottom: number;
       alignment: (typeof AlignmentType)[keyof typeof AlignmentType];
       indentDxa: number;
-      items: ProcessedItem[];
+      items: ProcessedTextItem[];
       isUnderlined: boolean;
       isTitle: boolean;
     }
@@ -1265,45 +1297,45 @@ export async function pdfToDocx(
 
         const tableRows: TableRow[] = [];
 
+        const buildRunsFromItems = (
+          cluster: ProcessedTextItem[],
+          forceBold: boolean,
+          forceUnderline: boolean,
+          labelRegex?: RegExp
+        ): TextRun[] => {
+          const merged = mergePdfLineRuns(cluster);
+          return merged.map((it, itIdx) => {
+            const next = merged[itIdx + 1];
+            const needsSpace = next ? needsSpaceBetweenPdfItems(it, next) : false;
+            const isLabelBold = labelRegex ? labelRegex.test(it.str.trim()) : false;
+            const text = it.str + (needsSpace ? ' ' : '');
+            return new TextRun({
+              text,
+              bold: it.isBold || isLabelBold || forceBold,
+              italics: it.isItalic,
+              underline: forceUnderline ? { type: UnderlineType.SINGLE } : undefined,
+              size: Math.round(Math.max(9, it.fontSize) * 2),
+              font: resolveDocxRunFont(text, it.fontFamily),
+            });
+          });
+        };
+
         for (let rIdx = 0; rIdx < block.lines.length; rIdx++) {
           const colLine = block.lines[rIdx];
           const isFirstRow = rIdx === 0;
 
-          // Left Cell
-          const leftItems = colLine.leftCluster || [];
-          const leftRuns: TextRun[] = [];
-          for (let itIdx = 0; itIdx < leftItems.length; itIdx++) {
-            const it = leftItems[itIdx];
-            const isLabelBold = /^(SUBMITTED BY|Name:|UID:|Course:|Section|Group:)$/i.test(it.str.trim());
-            leftRuns.push(
-              new TextRun({
-                text: it.str + (itIdx < leftItems.length - 1 ? ' ' : ''),
-                bold: it.isBold || isLabelBold || isFirstRow,
-                italics: it.isItalic,
-                underline: isFirstRow ? { type: UnderlineType.SINGLE } : undefined,
-                size: Math.round(Math.max(9, it.fontSize) * 2),
-                font: it.fontFamily,
-              })
-            );
-          }
-
-          // Right Cell
-          const rightItems = colLine.rightCluster || [];
-          const rightRuns: TextRun[] = [];
-          for (let itIdx = 0; itIdx < rightItems.length; itIdx++) {
-            const it = rightItems[itIdx];
-            const isLabelBold = /^(SUBMITTED TO|Name:|Designation:|Department:|Signature:)$/i.test(it.str.trim());
-            rightRuns.push(
-              new TextRun({
-                text: it.str + (itIdx < rightItems.length - 1 ? ' ' : ''),
-                bold: it.isBold || isLabelBold || isFirstRow,
-                italics: it.isItalic,
-                underline: isFirstRow ? { type: UnderlineType.SINGLE } : undefined,
-                size: Math.round(Math.max(9, it.fontSize) * 2),
-                font: it.fontFamily,
-              })
-            );
-          }
+          const leftRuns = buildRunsFromItems(
+            colLine.leftCluster || [],
+            isFirstRow,
+            isFirstRow,
+            /^(SUBMITTED BY|Name:|UID:|Course:|Section|Group:)$/i
+          );
+          const rightRuns = buildRunsFromItems(
+            colLine.rightCluster || [],
+            isFirstRow,
+            isFirstRow,
+            /^(SUBMITTED TO|Name:|Designation:|Department:|Signature:)$/i
+          );
 
           tableRows.push(
             new TableRow({
@@ -1362,20 +1394,20 @@ export async function pdfToDocx(
         docChildren.push(contentTable);
         currentY = block.bottom;
       } else if (block.type === 'paragraph') {
-        const textRuns: TextRun[] = [];
-        for (let itIdx = 0; itIdx < block.items.length; itIdx++) {
-          const item = block.items[itIdx];
-          textRuns.push(
-            new TextRun({
-              text: item.str + (itIdx < block.items.length - 1 ? ' ' : ''),
-              bold: item.isBold || block.isTitle,
-              italics: item.isItalic,
-              underline: block.isUnderlined ? { type: UnderlineType.SINGLE } : undefined,
-              size: Math.round(Math.max(9, item.fontSize) * 2),
-              font: item.fontFamily,
-            })
-          );
-        }
+        const mergedItems = mergePdfLineRuns(block.items);
+        const textRuns: TextRun[] = mergedItems.map((item, itIdx) => {
+          const next = mergedItems[itIdx + 1];
+          const needsSpace = next ? needsSpaceBetweenPdfItems(item, next) : false;
+          const text = item.str + (needsSpace ? ' ' : '');
+          return new TextRun({
+            text,
+            bold: item.isBold || block.isTitle,
+            italics: item.isItalic,
+            underline: block.isUnderlined ? { type: UnderlineType.SINGLE } : undefined,
+            size: Math.round(Math.max(9, item.fontSize) * 2),
+            font: resolveDocxRunFont(text, item.fontFamily),
+          });
+        });
 
         const singlePara = new Paragraph({
           alignment: block.alignment,
@@ -1388,6 +1420,11 @@ export async function pdfToDocx(
         docChildren.push(singlePara);
         currentY = block.bottom;
       }
+    }
+  }
+  } finally {
+    if (ocrSession) {
+      await ocrSession.terminate();
     }
   }
 
@@ -2069,22 +2106,87 @@ export async function pdfToPlainText(
 ): Promise<{ text: string; blob: Blob }> {
   const pdfjs = await getPdfJs();
   const arrayBuffer = await pdfBlob.arrayBuffer();
-  const pdf = await pdfjs.getDocument({ data: arrayBuffer }).promise;
+  const pdf = await pdfjs.getDocument({
+    data: arrayBuffer,
+    cMapUrl: '/pdfjs/cmaps/',
+    cMapPacked: true,
+    standardFontDataUrl: '/pdfjs/standard_fonts/',
+  }).promise;
   const numPages = pdf.numPages;
 
   let fullText = '';
+  let ocrSession: OcrWorkerSession | null = null;
 
-  for (let i = 1; i <= numPages; i++) {
-    const page = await pdf.getPage(i);
-    const textContent = await page.getTextContent();
-    const items = textContent.items as any[];
+  try {
+    for (let i = 1; i <= numPages; i++) {
+      const page = await pdf.getPage(i);
+      const viewport = page.getViewport({ scale: 1.0, rotation: page.rotate || 0 });
+      const textContent = await page.getTextContent();
+      const rawItems = textContent.items as any[];
 
-    if (settings.pageSeparator) {
-      fullText += `\n--- [PAGE ${i} of ${numPages}] ---\n\n`;
+      let items: ProcessedTextItem[] = rawItems
+        .filter((it) => it.str && it.str.trim())
+        .map((it) => {
+          const fontHeight = Math.hypot(it.transform[0], it.transform[1]) || it.height || 12;
+          const top = Math.max(0, viewport.height - it.transform[5] - fontHeight * 0.85);
+          const left = it.transform[4];
+          const width = it.width > 0 ? it.width : it.str.length * fontHeight * 0.52;
+          return {
+            str: normalizeDevanagariVisualOrder(it.str),
+            left,
+            right: left + width,
+            top,
+            bottom: top + fontHeight,
+            width,
+            height: fontHeight,
+            fontSize: fontHeight,
+            fontFamily: 'Calibri',
+            isBold: false,
+            isItalic: false,
+          };
+        });
+
+      const rawFontNames = rawItems
+        .map((it) => (textContent.styles?.[it.fontName]?.fontFamily || it.fontName || '').toLowerCase())
+        .filter(Boolean);
+      const indicCheck = analyzeIndicExtractionQuality(items, rawFontNames);
+
+      if (items.length === 0 || indicCheck.needsOcr) {
+        if (!ocrSession) {
+          ocrSession = await createOcrWorkerSession(['hin', 'eng']);
+        }
+        if (ocrSession) {
+          const ocrItems = await ocrSession.recognizePage(page);
+          if (ocrItems && ocrItems.length > 0) {
+            items = ocrItems;
+          }
+        }
+      }
+
+      if (settings.pageSeparator) {
+        fullText += `\n--- [PAGE ${i} of ${numPages}] ---\n\n`;
+      }
+
+      // Group vertically into clean visual lines and join gap-aware
+      const lineGroups: ProcessedTextItem[][] = [];
+      for (const item of items.sort((a, b) => a.top - b.top)) {
+        const match = lineGroups.find((grp) => Math.abs(grp[0].top - item.top) <= Math.max(4, item.height * 0.4));
+        if (match) match.push(item);
+        else lineGroups.push([item]);
+      }
+
+      const linesText = lineGroups.map((grp) => {
+        grp.sort((a, b) => a.left - b.left);
+        return joinPdfLineItems(grp);
+      });
+
+      const pageText = linesText.join(settings.preserveLineBreaks ? '\n' : ' ');
+      fullText += pageText + '\n\n';
     }
-
-    const pageText = items.map((it) => it.str).join(settings.preserveLineBreaks ? '\n' : ' ');
-    fullText += pageText + '\n\n';
+  } finally {
+    if (ocrSession) {
+      await ocrSession.terminate();
+    }
   }
 
   const blob = new Blob([fullText], { type: 'text/plain;charset=utf-8' });

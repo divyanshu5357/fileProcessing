@@ -302,7 +302,13 @@ export function ExportPreviewModal({
                   <span className="font-semibold text-emerald-400">Microsoft Word (.docx) Preview</span>
                   <span className="font-mono">Editable Layout Extracted</span>
                 </div>
-                <div className="flex-1 overflow-y-auto mt-2 p-4 bg-white text-slate-900 rounded-xl shadow-md font-serif text-xs leading-relaxed">
+                <div
+                  className="flex-1 overflow-y-auto mt-2 p-4 bg-white text-slate-900 rounded-xl shadow-md text-xs leading-relaxed"
+                  style={{
+                    fontFamily:
+                      '"Noto Sans Devanagari", "Nirmala UI", "Kohinoor Devanagari", "Mangal", system-ui, serif',
+                  }}
+                >
                   {isDocxLoading ? (
                     <div className="flex items-center justify-center h-full gap-2 text-slate-500">
                       <RefreshCw className="w-5 h-5 animate-spin text-blue-600" />

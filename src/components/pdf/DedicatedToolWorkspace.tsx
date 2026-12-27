@@ -61,12 +61,14 @@ import { fileTransferService } from '@/lib/fileTransferService';
 
 interface DedicatedToolWorkspaceProps {
   toolId: PdfToolId;
+  seoProfileId?: string;
   onBack: () => void;
   onSelectOtherTool?: (toolId: PdfToolId) => void;
 }
 
 export function DedicatedToolWorkspace({
   toolId,
+  seoProfileId,
   onBack,
   onSelectOtherTool,
 }: DedicatedToolWorkspaceProps) {
@@ -82,6 +84,7 @@ export function DedicatedToolWorkspace({
     <StandardPdfToolWorkspace
       key={toolId}
       toolId={toolId}
+      seoProfileId={seoProfileId}
       onBack={onBack}
       onSelectOtherTool={onSelectOtherTool}
     />
@@ -90,10 +93,11 @@ export function DedicatedToolWorkspace({
 
 function StandardPdfToolWorkspace({
   toolId,
+  seoProfileId,
   onBack,
 }: DedicatedToolWorkspaceProps) {
   const tool = getToolById(toolId) || ALL_PDF_TOOLS[0];
-  const seoProfile = getToolSeoProfile(tool.id);
+  const seoProfile = getToolSeoProfile(seoProfileId || tool.id);
   const quota = useGuestProductQuota(tool.id);
 
   // Files in workspace
@@ -134,7 +138,7 @@ function StandardPdfToolWorkspace({
       pageRanges: '',
       rotationAngle: 90,
       applyTo: 'all',
-      compressionLevel: 'recommended',
+      compressionLevel: seoProfileId?.startsWith('compress-pdf-under-') ? 'extreme' : 'recommended',
       showGridLines: true,
       fitToPage: true,
       slideAspect: '16:9',
@@ -142,6 +146,8 @@ function StandardPdfToolWorkspace({
       sourceType: 'file',
       pastedHtml: '',
       startNumber: 1,
+      ocrFallback: true,
+      ocrMode: 'auto',
     };
 
     if (currentToolId === 'page-numbers') {

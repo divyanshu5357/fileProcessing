@@ -1,8 +1,8 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React from 'react';
 import Link from 'next/link';
-import { ShieldCheck, Lock, Globe } from 'lucide-react';
+import { ShieldCheck, Lock } from 'lucide-react';
 import { GyanvatsalaLogo } from './common/GyanvatsalaLogo';
 
 interface FooterProps {
@@ -10,11 +10,7 @@ interface FooterProps {
 }
 
 export function Footer({ onOpenPrivacyInfo }: FooterProps) {
-  const [currentYear, setCurrentYear] = useState(2026);
-
-  useEffect(() => {
-    setCurrentYear(new Date().getFullYear());
-  }, []);
+  const currentYear = 2026;
 
   return (
     <footer className="w-full bg-white dark:bg-[#0B0E14] border-t border-[#E9EBF0] dark:border-[#222632] py-16 px-4 sm:px-6 lg:px-8 transition-colors">
@@ -145,17 +141,75 @@ export function Footer({ onOpenPrivacyInfo }: FooterProps) {
           </div>
         </div>
 
+        {/* Exam & Core Tool Direct Crawl Hub */}
+        <div className="pt-8 border-t border-[#E9EBF0] dark:border-[#222632] space-y-3">
+          <p className="text-[11px] font-bold uppercase tracking-wider text-[#20232B] dark:text-[#F8FAFC]">
+            Popular PDF &amp; Indian Exam Form Utilities
+          </p>
+          <div className="flex flex-wrap gap-x-4 gap-y-2 text-xs text-[#4E5360] dark:text-[#9DA3AE]">
+            <Link href="/compress-pdf-under-100kb" className="hover:text-[#3B50B2] dark:hover:text-[#93A5F5] transition">
+              Compress PDF Under 100KB
+            </Link>
+            <Link href="/compress-pdf-under-200kb-for-upsc" className="hover:text-[#3B50B2] dark:hover:text-[#93A5F5] transition">
+              Compress PDF Under 200KB (UPSC)
+            </Link>
+            <Link href="/resize-image-for-gov-exam" className="hover:text-[#3B50B2] dark:hover:text-[#93A5F5] transition">
+              Gov Exam Photo &amp; Sign Resizer
+            </Link>
+            <Link href="/resize-photo-signature-for-ssc-cgl" className="hover:text-[#3B50B2] dark:hover:text-[#93A5F5] transition">
+              SSC CGL Photo &amp; Signature (20–50KB)
+            </Link>
+            <Link href="/neet-passport-photo-maker-with-name-and-date" className="hover:text-[#3B50B2] dark:hover:text-[#93A5F5] transition">
+              NEET Photo Maker (Name &amp; Date)
+            </Link>
+            <Link href="/tools/image-size-reducer" className="hover:text-[#3B50B2] dark:hover:text-[#93A5F5] transition">
+              Image Size Reducer (KB)
+            </Link>
+            <Link href="/tools/pdf-editor" className="hover:text-[#3B50B2] dark:hover:text-[#93A5F5] transition">
+              Free Online PDF Editor
+            </Link>
+            <Link href="/pdf/merge-pdf" className="hover:text-[#3B50B2] dark:hover:text-[#93A5F5] transition">
+              Merge PDF Free
+            </Link>
+            <Link href="/pdf/compress-pdf" className="hover:text-[#3B50B2] dark:hover:text-[#93A5F5] transition">
+              Compress PDF Size
+            </Link>
+            <Link href="/pdf/jpg-to-pdf" className="hover:text-[#3B50B2] dark:hover:text-[#93A5F5] transition">
+              JPG to PDF Converter
+            </Link>
+            <Link href="/pdf/pdf-to-jpg" className="hover:text-[#3B50B2] dark:hover:text-[#93A5F5] transition">
+              PDF to JPG Converter
+            </Link>
+            <Link href="/pdf/pdf-to-word" className="hover:text-[#3B50B2] dark:hover:text-[#93A5F5] transition">
+              PDF to Word
+            </Link>
+            <Link href="/scan-studio" className="hover:text-[#3B50B2] dark:hover:text-[#93A5F5] transition">
+              Scan Studio FX
+            </Link>
+          </div>
+        </div>
+
         {/* Bottom Sub-Footer Bar */}
         <div className="pt-8 border-t border-[#E9EBF0] dark:border-[#222632] flex flex-col sm:flex-row items-center justify-between text-xs text-[#4E5360] dark:text-[#9DA3AE] gap-4">
-          <div className="flex items-center gap-2">
-            <span>© {currentYear} Gyanvatsala. All rights reserved.</span>
+          <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2">
+            <span>© {currentYear} Gyanvatsala (gyanvatsala.in). All rights reserved.</span>
             <span>•</span>
-            <span>gyanvatsala.in</span>
+            <span>
+              Developed by{' '}
+              <a
+                href="https://github.com/divyanshu5357"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-[#20232B] dark:text-[#F8FAFC] hover:text-[#3B50B2] dark:hover:text-[#93A5F5] underline-offset-2 hover:underline transition"
+              >
+                Divyanshu Pratap Singh
+              </a>
+            </span>
           </div>
 
           <div className="flex items-center gap-2 text-xs">
             <Lock className="w-3.5 h-3.5 text-[#0D7A5B] dark:text-[#4ADE80]" />
-            <span>Built for speed, privacy and document precision</span>
+            <span>Zero Watermarks • Client-Side Processing Available</span>
           </div>
         </div>
       </div>

@@ -18,6 +18,61 @@ export interface ProcessResult {
   size: number;
 }
 
+/** Stamps a clean bottom white strip with bold candidate name & photograph date for NEET/SSC forms. */
+export async function applyNameDateSlate(
+  file: File,
+  candidateName: string,
+  photoDate: string
+): Promise<File> {
+  const cleanName = candidateName.trim().toUpperCase();
+  const cleanDate = photoDate.trim().toUpperCase();
+  if (!cleanName && !cleanDate) return file;
+
+  const srcUrl = URL.createObjectURL(file);
+  try {
+    const img = await loadImage(srcUrl);
+    const w = img.naturalWidth;
+    const h = img.naturalHeight;
+    const slateHeight = Math.max(54, Math.round(h * 0.2));
+
+    const canvas = document.createElement('canvas');
+    canvas.width = w;
+    canvas.height = h + slateHeight;
+    const ctx = canvas.getContext('2d')!;
+    ctx.fillStyle = '#FFFFFF';
+    ctx.fillRect(0, 0, w, canvas.height);
+    ctx.drawImage(img, 0, 0, w, h);
+
+    ctx.strokeStyle = '#E2E8F0';
+    ctx.lineWidth = Math.max(1, Math.round(w * 0.002));
+    ctx.beginPath();
+    ctx.moveTo(0, h);
+    ctx.lineTo(w, h);
+    ctx.stroke();
+
+    ctx.fillStyle = '#0F172A';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+
+    const baseFont = Math.max(12, Math.min(Math.round(slateHeight * 0.34), Math.round(w * 0.07)));
+    if (cleanName && cleanDate) {
+      ctx.font = `700 ${baseFont}px system-ui, -apple-system, sans-serif`;
+      ctx.fillText(cleanName, w / 2, h + slateHeight * 0.34, w * 0.92);
+      ctx.font = `600 ${Math.max(11, Math.round(baseFont * 0.88))}px system-ui, -apple-system, sans-serif`;
+      ctx.fillText(`DOP: ${cleanDate}`, w / 2, h + slateHeight * 0.72, w * 0.92);
+    } else {
+      const single = cleanName || `DOP: ${cleanDate}`;
+      ctx.font = `700 ${baseFont}px system-ui, -apple-system, sans-serif`;
+      ctx.fillText(single, w / 2, h + slateHeight * 0.5, w * 0.92);
+    }
+
+    const outBlob = await canvasToBlob(canvas, 'image/png', 1);
+    return new File([outBlob], file.name, { type: 'image/png' });
+  } finally {
+    URL.revokeObjectURL(srcUrl);
+  }
+}
+
 // 1. COMPRESS
 export async function compressImage(
   file: File,

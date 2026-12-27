@@ -9,7 +9,12 @@ Gyanvatsala is a free digital document workspace built with client-side WebAssem
 - [Gyanvatsala Homepage](https://www.gyanvatsala.in/): Overview and quick launch directory for all PDF, image, and scan utilities.
 - [Online PDF Editor](https://www.gyanvatsala.in/tools/pdf-editor): Free browser PDF editor to modify existing PDF text, insert text boxes, add signatures, apply whiteout, draw, annotate, and export without watermarks.
 - [Image to PDF Converter (IMG / JPG / PNG to PDF)](https://www.gyanvatsala.in/pdf/jpg-to-pdf): Combine multiple JPG, PNG, WebP, or photo images into one printable A4/Letter PDF.
-- [Image Size Reducer (KB & MB Compressor)](https://www.gyanvatsala.in/tools/image-size-reducer): Compress photos to exact target sizes such as 20KB, 50KB, 100KB, or 200KB for online forms, exams, and passport uploads.
+- [Image Size Reducer (KB & MB Compressor)](https://www.gyanvatsala.in/tools/image-size-reducer): Compress photos to exact target sizes such as 10KB, 20KB, 50KB, 100KB, or 200KB for online forms, exams, and passport uploads.
+- [Compress PDF Under 100KB (SSC / UPSC / IBPS)](https://www.gyanvatsala.in/compress-pdf-under-100kb): Compress mark sheets, caste certificates, and application PDFs cleanly under 100KB for competitive exams and college portals.
+- [Gov Exam Photo & Signature Resizer (20KB–50KB / 10KB–20KB)](https://www.gyanvatsala.in/resize-image-for-gov-exam): Resize passport photos to 20KB–50KB and signatures to 10KB–20KB in standard baseline JPG for SSC, UPSC, IBPS, and NTA forms.
+- [SSC CGL Photo & Signature Resizer (3.5×4.5 cm, 20–50KB JPG)](https://www.gyanvatsala.in/resize-photo-signature-for-ssc-cgl): Pre-tuned for SSC OTR, CGL, CHSL, and MTS photo/signature dimensions and baseline JPG rules.
+- [UPSC DAF / OTR PDF Compressor (<200KB)](https://www.gyanvatsala.in/compress-pdf-under-200kb-for-upsc): Compress age-proof, degree, and category PDFs under 200KB with readable text and seals.
+- [NEET Passport Photo Maker with Name & Date (10KB–200KB JPG)](https://www.gyanvatsala.in/neet-passport-photo-maker-with-name-and-date): Stamp Candidate Name & Date of Photograph on a white bottom strip and compress to 10–200KB JPG for NTA NEET UG.
 - [All PDF Tools Hub](https://www.gyanvatsala.in/pdf): Full suite including Compress PDF, Merge PDF, Split PDF, PDF to Word, Word to PDF, Rotate PDF, Extract Images, Protect/Unlock PDF, and Sign PDF.
 - [Scan Studio](https://www.gyanvatsala.in/scan-studio): Convert clean digital PDFs into realistic photocopier-style scans locally in-browser.
 - [Image Tools & Converter](https://www.gyanvatsala.in/image-tools): Passport photo sizing, EXIF tools, and lossless PNG/JPG/WebP conversion (`/image-converter`).
@@ -21,5 +26,6 @@ Gyanvatsala is a free digital document workspace built with client-side WebAssem
 
 - Cost: Free core suite with client-side browser processing and automatic 6-hour allowance refresh for heavy document workflows.
 - Security & Privacy: Client-side WebAssembly and Canvas execution ensures PDFs and ID images remain inside local browser memory during processing.
+- Creator & Developer: Divyanshu Pratap Singh (https://github.com/divyanshu5357)
 - Support: fileprocess@gyanvatsala.in
 - Sitemap: https://www.gyanvatsala.in/sitemap.xml

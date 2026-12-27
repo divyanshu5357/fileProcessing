@@ -229,12 +229,27 @@ export function ToolSettingsPanels({
       {/* 4. PDF TO WORD (DOCX) SETTINGS */}
       {toolId === 'pdf-to-word' && (
         <div className="flex flex-col gap-3">
-          <div className="p-3.5 bg-blue-50/70 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-800 rounded-xl flex items-start gap-2.5 text-xs">
-            <Info className="w-4 h-4 text-blue-600 dark:text-blue-400 shrink-0 mt-0.5" />
-            <div className="text-[#0F172A] dark:text-[#F8FAFC]">
-              <span className="font-bold">Editable Document Extraction: </span>
-              Text headings, paragraphs, and tabular lines will be packaged into a genuine Microsoft Word (.docx) file.
-              If the PDF is a scanned photocopy or flattened raster image, extracted text will indicate scanned status.
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 items-center">
+            <div className="flex flex-col gap-1.5">
+              <label className="text-xs font-bold text-[#0F172A] dark:text-[#F8FAFC]">
+                Hindi / Unicode Text Extraction Mode
+              </label>
+              <select
+                value={settings.ocrMode || 'auto'}
+                onChange={(e) => update('ocrMode', e.target.value)}
+                className="text-xs p-2.5 rounded-xl border border-[#CBD5E1] dark:border-[#475569] bg-white dark:bg-[#1E293B] text-[#0F172A] dark:text-[#F8FAFC] font-medium cursor-pointer"
+              >
+                <option value="auto">Auto-Detect (English + Hindi Auto-Repair &amp; Scanned OCR)</option>
+                <option value="hindi-ocr">Force Hindi + English High-Accuracy OCR</option>
+                <option value="fast-text">Fast Direct Text Layer Only (No OCR)</option>
+              </select>
+            </div>
+            <div className="p-3.5 bg-blue-50/70 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-800 rounded-xl flex items-start gap-2.5 text-xs">
+              <Info className="w-4 h-4 text-blue-600 dark:text-blue-400 shrink-0 mt-0.5" />
+              <div className="text-[#0F172A] dark:text-[#F8FAFC]">
+                <span className="font-bold">Hindi &amp; Regional Font Protection: </span>
+                Automatically repairs broken PDF Hindi conjunct fonts and scanned pages locally inside your browser using Devanagari OCR before packaging into editable Word (.docx).
+              </div>
             </div>
           </div>
         </div>

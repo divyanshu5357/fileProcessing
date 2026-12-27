@@ -84,8 +84,9 @@ export function PdfPreviewer({
 
         const loadingTask = pdfjs.getDocument({
           data: new Uint8Array(arrayBuffer),
-          cMapUrl: 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/cmaps/',
+          cMapUrl: '/pdfjs/cmaps/',
           cMapPacked: true,
+          standardFontDataUrl: '/pdfjs/standard_fonts/',
         });
 
         const doc = await loadingTask.promise;

@@ -17,6 +17,7 @@ interface Props {
 }
 
 const KB_PRESETS = [
+  { label: '10 KB', value: 10, unit: 'KB' as const },
   { label: '20 KB', value: 20, unit: 'KB' as const },
   { label: '50 KB', value: 50, unit: 'KB' as const },
   { label: '100 KB', value: 100, unit: 'KB' as const },
